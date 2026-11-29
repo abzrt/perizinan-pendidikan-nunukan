@@ -1,6 +1,6 @@
 export const MAX_FILE_SIZE_MB = 10;
 export const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
-const TARGET_COMPRESSED_BYTES = 9.5 * 1024 * 1024;
+const TARGET_COMPRESSED_BYTES = 3.8 * 1024 * 1024;
 
 export interface FileConvertResult {
   ok: boolean;
@@ -74,14 +74,15 @@ async function compressImageToUnderLimit(file: File): Promise<File | null> {
 }
 
 export async function prepareUploadFile(file: File): Promise<FileConvertResult> {
-  if (file.size <= MAX_FILE_SIZE_BYTES) {
+  const isImage =
+    file.type.startsWith("image/") ||
+    /\.(jpe?g|png|webp)$/i.test(file.name);
+
+  if (file.size <= TARGET_COMPRESSED_BYTES || (!isImage && file.size <= MAX_FILE_SIZE_BYTES)) {
     return { ok: true, file, converted: false };
   }
 
   const originalMB = formatMB(file.size);
-  const isImage =
-    file.type.startsWith("image/") ||
-    /\.(jpe?g|png|webp)$/i.test(file.name);
 
   if (isImage) {
     try {
@@ -96,6 +97,9 @@ export async function prepareUploadFile(file: File): Promise<FileConvertResult> 
       }
     } catch {
       // Lanjut ke opsi konversi online
+    }
+    if (file.size <= MAX_FILE_SIZE_BYTES) {
+      return { ok: true, file, converted: false };
     }
   }
 

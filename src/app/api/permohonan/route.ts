@@ -7,6 +7,8 @@ import { getSessionUser } from "@/lib/auth";
 import { APPLICATION_DOC_TYPES } from "@/lib/constants";
 import { uploadToGoogleDrive } from "@/lib/gdrive";
 
+export const maxDuration = 60;
+
 const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp"]);
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 

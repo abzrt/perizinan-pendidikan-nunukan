@@ -134,20 +134,63 @@ export default function PortalPermohonanPage() {
     try {
       const fd = new FormData();
       Object.entries(form).forEach(([k, v]) => fd.append(k, v));
-      Object.entries(files).forEach(([k, file]) => {
-        if (file) fd.append(`file_${k}`, file);
-      });
 
       const res = await fetch("/api/permohonan", {
         method: "POST",
         body: fd,
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: { error?: string; trackingCode?: string } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = {
+          error:
+            res.status === 413
+              ? "Ukuran berkas melebihi batas pengiriman server (4,5 MB per file). Silakan kompres file terlebih dahulu."
+              : `Server mengembalikan respons tidak valid (HTTP ${res.status}).`,
+        };
+      }
 
-      if (!res.ok) {
+      if (!res.ok || !data.trackingCode) {
         setError(data.error || "Gagal mengirim permohonan.");
         setSubmitting(false);
         return;
+      }
+
+      // Unggah berkas satu per satu agar tidak melebihi batas payload 4,5 MB & timeout Vercel
+      const fileEntries = Object.entries(files).filter(([, f]) => Boolean(f)) as [string, File][];
+      for (const [docKey, file] of fileEntries) {
+        const docMeta = APPLICATION_DOC_TYPES.find((d) => d.key === docKey);
+        const docLabel =
+          docKey === "SURAT_KEPEMILIKAN_TANAH" && form.statusTanah
+            ? `${docMeta?.label || docKey} (${form.statusTanah})`
+            : docMeta?.label || docKey;
+
+        const fileFd = new FormData();
+        fileFd.append("file", file);
+        fileFd.append("docType", docKey);
+        fileFd.append("docLabel", docLabel);
+
+        const upRes = await fetch(
+          `/api/permohonan/lacak/${encodeURIComponent(data.trackingCode)}`,
+          { method: "POST", body: fileFd }
+        );
+        if (!upRes.ok) {
+          const upRaw = await upRes.text();
+          let upErr = "";
+          try {
+            upErr = JSON.parse(upRaw)?.error || "";
+          } catch {
+            upErr =
+              upRes.status === 413
+                ? `File "${docLabel}" melebihi batas kirim server (4,5 MB). Permohonan tersimpan (${data.trackingCode}); silakan kompres file lalu unggah ulang lewat menu Lacak.`
+                : `Gagal mengunggah "${docLabel}" (HTTP ${upRes.status}).`;
+          }
+          setError(upErr || `Gagal mengunggah "${docLabel}".`);
+          setSubmitting(false);
+          return;
+        }
       }
 
       setSubmittedCode(data.trackingCode);

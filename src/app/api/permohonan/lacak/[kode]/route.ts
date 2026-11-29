@@ -4,6 +4,8 @@ import { mkdir, writeFile } from "fs/promises";
 import { prisma } from "@/lib/prisma";
 import { uploadToGoogleDrive } from "@/lib/gdrive";
 
+export const maxDuration = 60;
+
 const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp"]);
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -63,6 +65,7 @@ export async function POST(
   try {
     const formData = await req.formData();
     const file = formData.get("file");
+    const docType = String(formData.get("docType") || "LAINNYA").trim();
     const docLabel = String(formData.get("docLabel") || "Berkas Perbaikan / Tambahan").trim();
     const applicantNote = String(formData.get("applicantNote") || "").trim();
 
@@ -109,7 +112,7 @@ export async function POST(
     await prisma.applicationDocument.create({
       data: {
         applicationId: application.id,
-        docType: "LAINNYA",
+        docType,
         docLabel,
         fileName: file.name,
         fileUrl: finalUrl,
