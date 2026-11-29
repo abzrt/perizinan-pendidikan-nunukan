@@ -7,8 +7,8 @@ import { ShieldCheck, Lock, Mail, ArrowRight, Sparkles, CheckCircle2 } from "luc
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@disdik.nunukankab.go.id");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -116,7 +116,7 @@ export default function LoginPage() {
           <div>
             <h2 className="text-2xl font-extrabold text-slate-900">Masuk ke SIPEN</h2>
             <p className="text-sm text-slate-500 mt-1">
-              Gunakan akun pegawai Dinas Pendidikan atau pilih akun uji coba di bawah.
+              Gunakan akun pegawai Dinas Pendidikan Kabupaten Nunukan.
             </p>
           </div>
 
@@ -141,7 +141,6 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@disdik.nunukankab.go.id"
                   className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
                 />
               </div>
