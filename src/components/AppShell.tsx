@@ -20,10 +20,14 @@ import { useState } from "react";
 import type { SessionUser } from "@/lib/auth";
 import { ROLE_META } from "@/lib/constants";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  highlight?: boolean;
+}[] = [
   { href: "/dashboard", label: "Dasbor Utama", icon: LayoutDashboard },
   { href: "/permohonan-masuk", label: "Permohonan Masuk", icon: Inbox },
-  { href: "/sk/buat", label: "Buat SK Baru", icon: FilePlus2, highlight: true },
   { href: "/sk", label: "Arsip & Kelola SK", icon: FileText },
   { href: "/sekolah", label: "Satuan Pendidikan", icon: School },
   { href: "/pengaturan", label: "Pengaturan & Template", icon: Settings },
