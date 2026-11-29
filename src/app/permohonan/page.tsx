@@ -974,8 +974,8 @@ export default function PortalPermohonanPage() {
                         Unggah Berkas Persyaratan (PDF / JPG / PNG, Maks. 10 MB)
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Lampirkan berkas pendukung yang sudah siap. File gambar &gt; 10 MB
-                        akan dikonversi otomatis; untuk PDF &gt; 10 MB tersedia tombol kompres online.
+                        Lampirkan berkas pendukung yang sudah siap. File gambar atau PDF
+                        berukuran besar akan otomatis dikompres langsung di dalam aplikasi.
                       </p>
                     </div>
                   </div>
