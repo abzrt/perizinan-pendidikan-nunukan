@@ -147,13 +147,6 @@ export default function DashboardPage() {
             )}
           </Link>
           <Link
-            href="/sk/buat"
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-4 py-2.5 shadow-md transition"
-          >
-            <FilePlus2 className="h-4 w-4" />
-            Buat SK Baru
-          </Link>
-          <Link
             href="/sekolah"
             className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-4 py-2.5 border border-white/20 transition"
           >
