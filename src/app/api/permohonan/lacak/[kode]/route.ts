@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { uploadToGoogleDrive } from "@/lib/gdrive";
 
 const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp"]);
-const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 
 export async function GET(
   _req: Request,
@@ -70,7 +70,7 @@ export async function POST(
       return NextResponse.json({ error: "Pilih file berkas terlebih dahulu." }, { status: 400 });
     }
     if (file.size > MAX_FILE_BYTES) {
-      return NextResponse.json({ error: "Ukuran file maksimal 8 MB." }, { status: 400 });
+      return NextResponse.json({ error: "Ukuran file maksimal 10 MB." }, { status: 400 });
     }
     const ext = path.extname(file.name).toLowerCase() || ".pdf";
     if (!ALLOWED_EXT.has(ext)) {

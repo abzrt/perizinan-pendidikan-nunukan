@@ -8,7 +8,7 @@ import { APPLICATION_DOC_TYPES } from "@/lib/constants";
 import { uploadToGoogleDrive } from "@/lib/gdrive";
 
 const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp"]);
-const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8MB
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 
 function generateTrackingCode(): string {
   const year = new Date().getFullYear();
@@ -148,7 +148,7 @@ export async function POST(req: Request) {
       if (file && file instanceof File && file.size > 0) {
         if (file.size > MAX_FILE_BYTES) {
           return NextResponse.json(
-            { error: `File "${docMeta.label}" melebihi batas maksimal 8 MB.` },
+            { error: `File "${docMeta.label}" melebihi batas maksimal 10 MB.` },
             { status: 400 }
           );
         }

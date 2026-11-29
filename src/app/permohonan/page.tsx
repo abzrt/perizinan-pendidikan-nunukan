@@ -22,6 +22,7 @@ import {
   APPLICATION_DOC_TYPES,
   SUB_JENJANG_BY_JENJANG,
 } from "@/lib/constants";
+import { prepareUploadFile, type FileConvertResult } from "@/lib/file-converter";
 
 interface District {
   id: number;
