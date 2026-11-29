@@ -1,3 +1,30 @@
+export function buildDriveFolderName(params: {
+  schoolName?: string | null;
+  foundationName?: string | null;
+  trackingCode: string;
+}): string {
+  const clean = (val?: string | null) =>
+    String(val || "")
+      .replace(/[\\/:*?"<>|]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const school = clean(params.schoolName);
+  const foundation = clean(params.foundationName);
+  const code = clean(params.trackingCode);
+
+  if (school && foundation) {
+    return `${school} - ${foundation} [${code}]`.slice(0, 100);
+  }
+  if (school) {
+    return `${school} [${code}]`.slice(0, 100);
+  }
+  if (foundation) {
+    return `${foundation} [${code}]`.slice(0, 100);
+  }
+  return code || "Permohonan_Lainnya";
+}
+
 export async function uploadToGoogleDrive(params: {
   buffer: Buffer;
   fileName: string;

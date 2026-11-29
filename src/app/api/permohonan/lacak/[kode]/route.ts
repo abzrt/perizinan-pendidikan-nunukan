@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import path from "path";
 import { mkdir, writeFile } from "fs/promises";
 import { prisma } from "@/lib/prisma";
-import { uploadToGoogleDrive } from "@/lib/gdrive";
+import { buildDriveFolderName, uploadToGoogleDrive } from "@/lib/gdrive";
 
 export const maxDuration = 60;
 
@@ -98,7 +98,11 @@ export async function POST(
       buffer: buf,
       fileName: savedName,
       mimeType: file.type || "application/pdf",
-      folderName: `${application.trackingCode} - ${application.schoolName}`,
+      folderName: buildDriveFolderName({
+        schoolName: application.schoolName,
+        foundationName: application.foundationName,
+        trackingCode: application.trackingCode,
+      }),
     });
 
     let finalUrl = `/uploads/permohonan/${application.trackingCode}/${savedName}`;

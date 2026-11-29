@@ -5,7 +5,7 @@ import { mkdir, writeFile } from "fs/promises";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { APPLICATION_DOC_TYPES } from "@/lib/constants";
-import { uploadToGoogleDrive } from "@/lib/gdrive";
+import { buildDriveFolderName, uploadToGoogleDrive } from "@/lib/gdrive";
 
 export const maxDuration = 60;
 
@@ -173,7 +173,11 @@ export async function POST(req: Request) {
           buffer: buf,
           fileName: savedName,
           mimeType: file.type || "application/pdf",
-          folderName: `${trackingCode} - ${schoolName}`,
+          folderName: buildDriveFolderName({
+            schoolName,
+            foundationName: statusSekolah === "SWASTA" ? foundationName : "",
+            trackingCode,
+          }),
         });
 
         let finalUrl = `/uploads/permohonan/${trackingCode}/${savedName}`;
