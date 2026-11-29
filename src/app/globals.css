@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #091b38;
+  --navy-900: #0f2c59;
+  --navy-800: #163b73;
+  --gold-500: #d97706;
+  --surface: #f8fafc;
+}
+
+body {
+  background-color: var(--surface);
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Official Tata Naskah Dinas Paper Styling */
+.sk-paper-sheet {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000000;
+  background: #ffffff;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.sk-paper-f4 {
+  width: 215mm;
+  min-height: 330mm;
+  padding: 16mm 18mm 18mm 22mm;
+}
+
+.sk-paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm 18mm 16mm 22mm;
+}
+
+/* Print Rules — Render ONLY the official SK sheet */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .sk-paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

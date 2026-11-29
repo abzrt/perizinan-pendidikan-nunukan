@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  nip          String       @default("")
+  email        String       @unique
+  passwordHash String
+  role         String       @default("OPERATOR") // SUPER_ADMIN | OPERATOR | VERIFIKATOR | PIMPINAN
+  scopeJenjang String       @default("ALL") // ALL | PAUD_TK | SD | SMP
+  isActive            Boolean      @default(true)
+  emailVerified       Boolean      @default(true)
+  verificationToken   String?      @unique
+  verificationExpires DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  createdDocs  SkDocument[] @relation("CreatedBy")
+  verifiedDocs SkDocument[] @relation("VerifiedBy")
+  approvedDocs SkDocument[] @relation("ApprovedBy")
+  auditLogs    SkAuditLog[]
+}
+
+model AppSetting {
+  id                  String   @id @default("default")
+  kopLine1            String   @default("PEMERINTAH KABUPATEN NUNUKAN")
+  kopLine2            String   @default("DINAS PENDIDIKAN")
+  kopAddress          String   @default("Jalan Ujang Dewa Sedadap, Kecamatan Nunukan Selatan, Kabupaten Nunukan, Kalimantan Utara 77482")
+  kopContact          String   @default("Telp. (0556) 21034  |  Pos-el: disdik@nunukankab.go.id  |  Laman: disdik.nunukankab.go.id")
+  logoUrl             String   @default("/assets/logo-nunukan.png")
+  defaultPaperSize    String   @default("F4") // F4 | A4
+  numberFormatPattern String   @default("{kode}/{urut}/Disdik-{bidang}/{romawi}/{tahun}")
+  cityName            String   @default("Nunukan")
+  updatedAt           DateTime @updatedAt
+}
+
+model District {
+  id           Int                 @id @default(autoincrement())
+  code         String              @unique
+  name         String
+  schools      School[]
+  applications PermitApplication[]
+}
+
+model Foundation {
+  id                String   @id @default(cuid())
+  name              String
+  aktaNotarisNo     String   @default("")
+  aktaNotarisDate   String   @default("")
+  notarisName       String   @default("")
+  skKemenkumhamNo   String   @default("")
+  skKemenkumhamDate String   @default("")
+  ketuaName         String   @default("")
+  phone             String   @default("")
+  address           String   @default("")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  schools School[]
+}
+
+model School {
+  id            String       @id @default(cuid())
+  npsn          String       @default("")
+  name          String
+  jenjang       String       // PAUD | TK | SD | SMP
+  subJenjang    String       // KB | TPA | SPS | TK | SD | SMP
+  statusSekolah String       // NEGERI | SWASTA
+  foundationId  String?
+  foundation    Foundation?  @relation(fields: [foundationId], references: [id], onDelete: SetNull)
+  districtId    Int
+  district      District     @relation(fields: [districtId], references: [id])
+  village       String       @default("")
+  address       String
+  principalName String       @default("")
+  phone         String       @default("")
+  email         String       @default("")
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  skDocuments SkDocument[]
+}
+
+model Signatory {
+  id              String       @id @default(cuid())
+  name            String
+  nip             String
+  pangkatGolongan String
+  jabatan         String
+  isDefault       Boolean      @default(false)
+  isActive        Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  skDocuments SkDocument[]
+}
+
+model SkTemplate {
+  id                 String   @id @default(cuid())
+  jenisSk            String   // PENDIRIAN | OPERASIONAL
+  jenjang            String   // PAUD | TK | SD | SMP
+  statusSekolah      String   // NEGERI | SWASTA
+  titleTemplate      String
+  classificationCode String   @default("400.3.5")
+  bidangCode         String   @default("PAUD")
+  validityYears      Int      @default(5) // 0 = Selama memenuhi ketentuan
+  menimbangJson      String
+  mengingatJson      String
+  diktumJson         String
+  tembusanJson       String
+  updatedAt          DateTime @updatedAt
+
+  skDocuments SkDocument[]
+
+  @@unique([jenisSk, jenjang, statusSekolah])
+}
+
+model SkDocument {
+  id                  String       @id @default(cuid())
+  schoolId            String
+  school              School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  templateId          String?
+  template            SkTemplate?  @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  signatoryId         String
+  signatory           Signatory    @relation(fields: [signatoryId], references: [id])
+  jenisSk             String       // PENDIRIAN | OPERASIONAL
+  tipePermohonan      String       @default("BARU") // BARU | PERPANJANGAN | PERUBAHAN
+  skNumber            String       @unique
+  sequenceNumber      Int          @default(1)
+  sequenceYear        Int          @default(2026)
+  verificationCode    String       @unique
+  tentang             String
+  issuedDate          DateTime
+  validFrom           DateTime
+  validUntil          DateTime?
+  suratPermohonanNo   String       @default("")
+  suratPermohonanDate String       @default("")
+  beritaAcaraNo       String       @default("")
+  beritaAcaraDate     String       @default("")
+  menimbangJson       String
+  mengingatJson       String
+  memperhatikanJson   String
+  diktumJson          String
+  tembusanJson        String
+  paperSize           String       @default("F4") // F4 | A4
+  workflowStatus      String       @default("DRAFT") // DRAFT | VERIFIKASI | REVISI | PERSETUJUAN | TERBIT | KEDALUWARSA | DICABUT
+  revisionNotes       String       @default("")
+  createdById         String?
+  createdBy           User?        @relation("CreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  verifiedById        String?
+  verifiedBy          User?        @relation("VerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+  approvedById        String?
+  approvedBy          User?        @relation("ApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  auditLogs    SkAuditLog[]
+  applications PermitApplication[]
+}
+
+model SkAuditLog {
+  id           String     @id @default(cuid())
+  skDocumentId String
+  skDocument   SkDocument @relation(fields: [skDocumentId], references: [id], onDelete: Cascade)
+  actorId      String?
+  actor        User?      @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorName    String
+  action       String
+  notes        String     @default("")
+  createdAt    DateTime   @default(now())
+}
+
+model PermitApplication {
+  id                  String                @id @default(cuid())
+  trackingCode        String                @unique
+  jenisSk             String                // PENDIRIAN | OPERASIONAL
+  tipePermohonan      String                @default("BARU") // BARU | PERPANJANGAN | PERUBAHAN
+  jenjang             String                // PAUD | TK | SD | SMP
+  subJenjang          String                // KB | TPA | SPS | TK | SD | SMP
+  statusSekolah       String                // NEGERI | SWASTA
+
+  // Identitas Pemohon / Narahubung
+  applicantName       String
+  applicantPosition   String                @default("") // Ketua Yayasan / Kepala Sekolah / Perwakilan
+  applicantPhone      String
+  applicantEmail      String                @default("")
+
+  // Identitas Satuan Pendidikan yang Diajukan
+  schoolName          String
+  npsn                String                @default("")
+  principalName       String                @default("")
+  districtId          Int
+  district            District              @relation(fields: [districtId], references: [id])
+  village             String                @default("")
+  address             String
+
+  // Identitas Yayasan (Khusus Swasta)
+  foundationName      String                @default("")
+  aktaNotarisNo       String                @default("")
+  aktaNotarisDate     String                @default("")
+  notarisName         String                @default("")
+  skKemenkumhamNo     String                @default("")
+  skKemenkumhamDate   String                @default("")
+  ketuaYayasan        String                @default("")
+
+  // Data Surat Permohonan
+  suratPermohonanNo    String                @default("")
+  suratPermohonanDate  String                @default("")
+  rekomendasiCamatNo   String                @default("")
+  rekomendasiKadesNo   String                @default("")
+  rekomendasiUptPpdmNo String                @default("")
+  nibNo                String                @default("")
+  notes                String                @default("")
+
+  // Status & Tindak Lanjut Dinas
+  status              String                @default("DIAJUKAN") // DIAJUKAN | DIPERIKSA | PERBAIKAN | PROSES_SK | SELESAI | DITOLAK
+  adminNotes          String                @default("")
+  skDocumentId        String?
+  skDocument          SkDocument?           @relation(fields: [skDocumentId], references: [id], onDelete: SetNull)
+
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  documents           ApplicationDocument[]
+}
+
+model ApplicationDocument {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   PermitApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  docType       String            // SURAT_PERMOHONAN | PROPOSAL | AKTA_YAYASAN | SK_KEMENKUMHAM | SARPRAS_DENAH | SK_LAMA | LAINNYA
+  docLabel      String
+  fileName      String
+  fileUrl       String
+  fileSize      Int               @default(0)
+  createdAt     DateTime          @default(now())
+}
