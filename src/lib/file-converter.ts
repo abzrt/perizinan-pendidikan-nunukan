@@ -16,6 +16,16 @@ function formatMB(bytes: number): string {
   return (bytes / (1024 * 1024)).toFixed(2);
 }
 
+function sanitizeWinAnsi(text: string): string {
+  return text
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/\u2022/g, "*")
+    .replace(/\t/g, "  ")
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, " ");
+}
+
 function loadImage(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -71,6 +81,138 @@ async function compressImageToUnderLimit(file: File): Promise<File | null> {
   }
 
   return null;
+}
+
+async function convertHeicToJpg(file: File): Promise<File | null> {
+  const heic2anyMod = await import("heic2any");
+  const heic2any = heic2anyMod.default || heic2anyMod;
+  const result = await heic2any({
+    blob: file,
+    toType: "image/jpeg",
+    quality: 0.82,
+  });
+  const blob = Array.isArray(result) ? result[0] : result;
+  if (!blob) return null;
+
+  const baseName = file.name.replace(/\.[^.]+$/, "");
+  const jpgFile = new File([blob], `${baseName}.jpg`, {
+    type: "image/jpeg",
+    lastModified: Date.now(),
+  });
+
+  if (jpgFile.size > TARGET_COMPRESSED_BYTES) {
+    const compressed = await compressImageToUnderLimit(jpgFile);
+    if (compressed) return compressed;
+  }
+
+  return jpgFile;
+}
+
+async function buildTextPdf(
+  title: string,
+  rawLines: string[],
+  baseName: string
+): Promise<File> {
+  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
+
+  const pageWidth = 595;
+  const pageHeight = 842;
+  const marginX = 48;
+  const marginY = 48;
+  const maxWidth = pageWidth - marginX * 2;
+  const fontSize = 10;
+  const lineHeight = 14;
+
+  let page = doc.addPage([pageWidth, pageHeight]);
+  let y = pageHeight - marginY;
+
+  const safeTitle = sanitizeWinAnsi(title).slice(0, 90);
+  page.drawText(safeTitle, {
+    x: marginX,
+    y,
+    size: 12,
+    font: boldFont,
+    color: rgb(0.06, 0.17, 0.35),
+  });
+  y -= 22;
+
+  for (const rawLine of rawLines) {
+    const clean = sanitizeWinAnsi(rawLine);
+    if (!clean.trim()) {
+      y -= lineHeight * 0.7;
+      if (y < marginY) {
+        page = doc.addPage([pageWidth, pageHeight]);
+        y = pageHeight - marginY;
+      }
+      continue;
+    }
+
+    const words = clean.split(" ");
+    let current = "";
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (font.widthOfTextAtSize(candidate, fontSize) <= maxWidth) {
+        current = candidate;
+      } else {
+        if (current) {
+          page.drawText(current, { x: marginX, y, size: fontSize, font });
+          y -= lineHeight;
+          if (y < marginY) {
+            page = doc.addPage([pageWidth, pageHeight]);
+            y = pageHeight - marginY;
+          }
+        }
+        current = word;
+      }
+    }
+    if (current) {
+      page.drawText(current, { x: marginX, y, size: fontSize, font });
+      y -= lineHeight;
+      if (y < marginY) {
+        page = doc.addPage([pageWidth, pageHeight]);
+        y = pageHeight - marginY;
+      }
+    }
+  }
+
+  const pdfBytes = await doc.save({ useObjectStreams: true });
+  return new File([new Uint8Array(pdfBytes)], `${baseName}_konversi.pdf`, {
+    type: "application/pdf",
+    lastModified: Date.now(),
+  });
+}
+
+async function convertDocxToPdf(file: File): Promise<File | null> {
+  const mammoth = await import("mammoth");
+  const arrayBuffer = await file.arrayBuffer();
+  const { value } = await mammoth.extractRawText({ arrayBuffer });
+  const baseName = file.name.replace(/\.[^.]+$/, "");
+  const lines = (value || "").split(/\r?\n/);
+  return buildTextPdf(file.name, lines, baseName);
+}
+
+async function convertXlsxToPdf(file: File): Promise<File | null> {
+  const XLSX = await import("xlsx");
+  const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+  const lines: string[] = [];
+
+  for (const sheetName of workbook.SheetNames) {
+    lines.push(`=== Sheet: ${sheetName} ===`);
+    const sheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1 });
+    for (const row of rows) {
+      if (Array.isArray(row) && row.some((cell) => cell !== null && cell !== undefined && String(cell).trim() !== "")) {
+        lines.push(row.map((cell) => (cell === null || cell === undefined ? "" : String(cell))).join(" | "));
+      }
+    }
+    lines.push("");
+  }
+
+  const baseName = file.name.replace(/\.[^.]+$/, "");
+  return buildTextPdf(file.name, lines, baseName);
 }
 
 async function compressPdfToUnderLimit(file: File): Promise<File | null> {
@@ -173,16 +315,82 @@ async function compressPdfToUnderLimit(file: File): Promise<File | null> {
 }
 
 export async function prepareUploadFile(file: File): Promise<FileConvertResult> {
+  const originalMB = formatMB(file.size);
+  const lowerName = file.name.toLowerCase();
+
+  const isHeic =
+    /\.(heic|heif)$/i.test(lowerName) ||
+    file.type === "image/heic" ||
+    file.type === "image/heif";
+  const isDocx = /\.docx$/i.test(lowerName);
+  const isXlsx = /\.(xlsx|xls)$/i.test(lowerName);
+
+  // 1. Konversi otomatis HEIC/HEIF (iPhone) -> JPG
+  if (isHeic) {
+    try {
+      const jpg = await convertHeicToJpg(file);
+      if (jpg && jpg.size <= MAX_FILE_SIZE_BYTES) {
+        return {
+          ok: true,
+          file: jpg,
+          converted: true,
+          note: `Foto HEIC otomatis dikonversi ke JPG (${originalMB} MB → ${formatMB(jpg.size)} MB).`,
+        };
+      }
+    } catch {
+      // Fall through
+    }
+  }
+
+  // 2. Konversi otomatis Word (.docx) -> PDF
+  if (isDocx) {
+    try {
+      const pdf = await convertDocxToPdf(file);
+      if (pdf && pdf.size <= MAX_FILE_SIZE_BYTES) {
+        return {
+          ok: true,
+          file: pdf,
+          converted: true,
+          note: `Dokumen Word (.docx) otomatis dikonversi ke PDF (${originalMB} MB → ${formatMB(pdf.size)} MB).`,
+        };
+      }
+    } catch {
+      // Fall through ke upload asli jika masih <= 10 MB
+    }
+    if (file.size <= MAX_FILE_SIZE_BYTES) {
+      return { ok: true, file, converted: false };
+    }
+  }
+
+  // 3. Konversi otomatis Excel (.xlsx/.xls) -> PDF
+  if (isXlsx) {
+    try {
+      const pdf = await convertXlsxToPdf(file);
+      if (pdf && pdf.size <= MAX_FILE_SIZE_BYTES) {
+        return {
+          ok: true,
+          file: pdf,
+          converted: true,
+          note: `Dokumen Excel otomatis dikonversi ke PDF (${originalMB} MB → ${formatMB(pdf.size)} MB).`,
+        };
+      }
+    } catch {
+      // Fall through ke upload asli jika masih <= 10 MB
+    }
+    if (file.size <= MAX_FILE_SIZE_BYTES) {
+      return { ok: true, file, converted: false };
+    }
+  }
+
   if (file.size <= TARGET_COMPRESSED_BYTES) {
     return { ok: true, file, converted: false };
   }
 
-  const originalMB = formatMB(file.size);
   const isImage =
     file.type.startsWith("image/") ||
-    /\.(jpe?g|png|webp)$/i.test(file.name);
+    /\.(jpe?g|png|webp)$/i.test(lowerName);
   const isPdf =
-    file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    file.type === "application/pdf" || /\.pdf$/i.test(lowerName);
 
   if (isImage) {
     try {

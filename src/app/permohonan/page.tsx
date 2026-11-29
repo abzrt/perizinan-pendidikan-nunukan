@@ -971,11 +971,11 @@ export default function PortalPermohonanPage() {
                     <Upload className="h-5 w-5 text-[#0F2C59]" />
                     <div>
                       <h2 className="text-base font-extrabold text-slate-900">
-                        Unggah Berkas Persyaratan (PDF / JPG / PNG, Maks. 10 MB)
+                        Unggah Berkas Persyaratan (PDF / Gambar / Word / Excel, Maks. 10 MB)
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Lampirkan berkas pendukung yang sudah siap. File gambar atau PDF
-                        berukuran besar akan otomatis dikompres langsung di dalam aplikasi.
+                        Mendukung PDF, JPG, PNG, WEBP, HEIC (iPhone), DOCX, dan XLSX. File
+                        akan otomatis dikonversi &amp; dikompres langsung di dalam aplikasi.
                       </p>
                     </div>
                   </div>
@@ -1057,7 +1057,7 @@ export default function PortalPermohonanPage() {
                             {picked ? "Ganti File" : "Pilih File"}
                             <input
                               type="file"
-                              accept=".pdf,.jpg,.jpeg,.png,.webp"
+                              accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.doc,.docx,.xls,.xlsx"
                               className="hidden"
                               onChange={async (e) => {
                                 const f = e.target.files?.[0] || null;

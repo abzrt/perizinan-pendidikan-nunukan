@@ -301,7 +301,7 @@ export default function LacakPermohonanDetailPage({
                   Unggah Berkas Perbaikan / Susulan
                 </div>
                 <p className="text-xs text-slate-600">
-                  Lampirkan file perbaikan (PDF/JPG/PNG, Maks. 10 MB) sesuai catatan petugas agar
+                  Lampirkan file perbaikan (PDF/JPG/PNG/HEIC/DOCX/XLSX, Maks. 10 MB) sesuai catatan petugas agar
                   permohonan Anda segera diperiksa kembali.
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -314,7 +314,7 @@ export default function LacakPermohonanDetailPage({
                   <input
                     type="file"
                     required
-                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.doc,.docx,.xls,.xlsx"
                     onChange={async (e) => {
                       const f = e.target.files?.[0] || null;
                       if (!f) {

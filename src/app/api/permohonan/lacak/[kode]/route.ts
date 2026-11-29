@@ -6,7 +6,7 @@ import { uploadToGoogleDrive } from "@/lib/gdrive";
 
 export const maxDuration = 60;
 
-const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp"]);
+const ALLOWED_EXT = new Set([".pdf", ".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".doc", ".docx", ".xls", ".xlsx"]);
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 
 export async function GET(
