@@ -8,6 +8,10 @@
   --surface: #f8fafc;
 }
 
+html {
+  font-size: 14px;
+}
+
 body {
   background-color: var(--surface);
   color: #0f172a;
@@ -42,7 +46,11 @@ body {
   }
 
   html,
-  body {
+  html {
+  font-size: 14px;
+}
+
+body {
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
