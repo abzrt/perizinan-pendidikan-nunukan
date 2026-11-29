@@ -75,6 +75,8 @@ export default function PortalPermohonanPage() {
   });
 
   const [files, setFiles] = useState<Record<string, File | null>>({});
+  const [fileNotices, setFileNotices] = useState<Record<string, FileConvertResult | null>>({});
+  const [convertingKey, setConvertingKey] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/master/bootstrap")
@@ -926,11 +928,11 @@ export default function PortalPermohonanPage() {
                     <Upload className="h-5 w-5 text-[#0F2C59]" />
                     <div>
                       <h2 className="text-base font-extrabold text-slate-900">
-                        Unggah Berkas Persyaratan (PDF / JPG / PNG, Maks. 8 MB)
+                        Unggah Berkas Persyaratan (PDF / JPG / PNG, Maks. 10 MB)
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Lampirkan berkas pendukung yang sudah siap. Berkas susulan tetap
-                        dapat diunggah kemudian apabila diminta petugas.
+                        Lampirkan berkas pendukung yang sudah siap. File gambar &gt; 10 MB
+                        akan dikonversi otomatis; untuk PDF &gt; 10 MB tersedia tombol kompres online.
                       </p>
                     </div>
                   </div>
@@ -979,6 +981,33 @@ export default function PortalPermohonanPage() {
                                 ✓ {picked.name} ({Math.round(picked.size / 1024)} KB)
                               </div>
                             )}
+                            {convertingKey === doc.key && (
+                              <div className="text-[11px] font-semibold text-amber-700 mt-1">
+                                Mengonversi &amp; mengompres file agar &le; 10 MB...
+                              </div>
+                            )}
+                            {fileNotices[doc.key]?.note && (
+                              <div
+                                className={`mt-1.5 rounded-lg border px-2.5 py-2 text-[11px] ${
+                                  fileNotices[doc.key]?.ok
+                                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                                    : "border-amber-300 bg-amber-50 text-amber-900"
+                                }`}
+                              >
+                                <p className="font-semibold">{fileNotices[doc.key]?.note}</p>
+                                {fileNotices[doc.key]?.needsOnlineConvert &&
+                                  fileNotices[doc.key]?.converterUrl && (
+                                    <a
+                                      href={fileNotices[doc.key]!.converterUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+                                    >
+                                      {fileNotices[doc.key]?.converterLabel || "Konversi Online"} ↗
+                                    </a>
+                                  )}
+                              </div>
+                            )}
                           </div>
                           <label className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 cursor-pointer transition">
                             <FileUp className="h-3.5 w-3.5 text-[#0F2C59]" />
@@ -987,9 +1016,22 @@ export default function PortalPermohonanPage() {
                               type="file"
                               accept=".pdf,.jpg,.jpeg,.png,.webp"
                               className="hidden"
-                              onChange={(e) => {
+                              onChange={async (e) => {
                                 const f = e.target.files?.[0] || null;
-                                setFiles((prev) => ({ ...prev, [doc.key]: f }));
+                                if (!f) {
+                                  setFiles((prev) => ({ ...prev, [doc.key]: null }));
+                                  setFileNotices((prev) => ({ ...prev, [doc.key]: null }));
+                                  return;
+                                }
+                                setConvertingKey(doc.key);
+                                const res = await prepareUploadFile(f);
+                                setConvertingKey(null);
+                                setFiles((prev) => ({ ...prev, [doc.key]: res.file }));
+                                setFileNotices((prev) => ({
+                                  ...prev,
+                                  [doc.key]: res.note ? res : null,
+                                }));
+                                if (!res.ok) e.target.value = "";
                               }}
                             />
                           </label>

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { APPLICATION_STATUS_META, formatTanggalID } from "@/lib/constants";
 import { JenjangBadge, JenisSkBadge, StatusSekolahBadge } from "@/components/StatusBadge";
+import { prepareUploadFile, type FileConvertResult } from "@/lib/file-converter";
 
 interface ApplicationDetail {
   id: string;
@@ -74,6 +75,8 @@ export default function LacakPermohonanDetailPage({
 
   // Upload revision state
   const [revFile, setRevFile] = useState<File | null>(null);
+  const [revConvertNotice, setRevConvertNotice] = useState<FileConvertResult | null>(null);
+  const [revConverting, setRevConverting] = useState(false);
   const [revLabel, setRevLabel] = useState("Berkas Perbaikan / Tambahan");
   const [revNote, setRevNote] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -298,7 +301,7 @@ export default function LacakPermohonanDetailPage({
                   Unggah Berkas Perbaikan / Susulan
                 </div>
                 <p className="text-xs text-slate-600">
-                  Lampirkan file perbaikan (PDF/JPG/PNG) sesuai catatan petugas agar
+                  Lampirkan file perbaikan (PDF/JPG/PNG, Maks. 10 MB) sesuai catatan petugas agar
                   permohonan Anda segera diperiksa kembali.
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -312,10 +315,49 @@ export default function LacakPermohonanDetailPage({
                     type="file"
                     required
                     accept=".pdf,.jpg,.jpeg,.png,.webp"
-                    onChange={(e) => setRevFile(e.target.files?.[0] || null)}
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0] || null;
+                      if (!f) {
+                        setRevFile(null);
+                        setRevConvertNotice(null);
+                        return;
+                      }
+                      setRevConverting(true);
+                      const res = await prepareUploadFile(f);
+                      setRevConverting(false);
+                      setRevFile(res.file);
+                      setRevConvertNotice(res.note ? res : null);
+                      if (!res.ok) e.target.value = "";
+                    }}
                     className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs"
                   />
                 </div>
+                {revConverting && (
+                  <div className="text-xs font-semibold text-amber-700">
+                    Mengonversi &amp; mengompres file agar &le; 10 MB...
+                  </div>
+                )}
+                {revConvertNotice?.note && (
+                  <div
+                    className={`rounded-xl border px-3 py-2 text-xs ${
+                      revConvertNotice.ok
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                        : "border-amber-300 bg-amber-50 text-amber-900"
+                    }`}
+                  >
+                    <p className="font-semibold">{revConvertNotice.note}</p>
+                    {revConvertNotice.needsOnlineConvert && revConvertNotice.converterUrl && (
+                      <a
+                        href={revConvertNotice.converterUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1 text-xs font-bold text-white hover:bg-amber-700"
+                      >
+                        {revConvertNotice.converterLabel || "Konversi Online"} ↗
+                      </a>
+                    )}
+                  </div>
+                )}
                 <input
                   value={revNote}
                   onChange={(e) => setRevNote(e.target.value)}
