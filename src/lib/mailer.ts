@@ -5,12 +5,13 @@ export async function sendVerificationEmail(params: {
   name: string;
   verifyUrl: string;
 }): Promise<{ sent: boolean; reason?: string }> {
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT || 587);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const host = process.env.SMTP_HOST?.trim().replace(/^"|"$/g, "");
+  const port = Number(process.env.SMTP_PORT?.trim() || 587);
+  const user = process.env.SMTP_USER?.trim().replace(/^"|"$/g, "");
+  const pass = process.env.SMTP_PASS?.trim().replace(/^"|"$/g, "");
   const from =
-    process.env.SMTP_FROM || `"SIPEN-NUNUKAN (Dinas Pendidikan)" <${user || "no-reply@nunukankab.go.id"}>`;
+    process.env.SMTP_FROM?.trim().replace(/^"|"$/g, "") ||
+    `"SIPEN-NUNUKAN (Dinas Pendidikan)" <${user || "no-reply@nunukankab.go.id"}>`;
 
   if (!host || !user || !pass) {
     console.log(
@@ -26,11 +27,12 @@ export async function sendVerificationEmail(params: {
     auth: { user, pass },
   });
 
-  await transporter.sendMail({
-    from,
-    to: params.to,
-    subject: "Verifikasi & Aktivasi Akun Pemohon — SIPEN Dinas Pendidikan Kab. Nunukan",
-    html: `
+  try {
+    await transporter.sendMail({
+      from,
+      to: params.to,
+      subject: "Verifikasi & Aktivasi Akun Pemohon — SIPEN Dinas Pendidikan Kab. Nunukan",
+      html: `
       <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
         <div style="background: #0F2C59; color: #ffffff; padding: 20px 24px;">
           <div style="font-size: 12px; color: #fcd34d; font-weight: bold; text-transform: uppercase;">Dinas Pendidikan Kabupaten Nunukan</div>
@@ -50,7 +52,11 @@ export async function sendVerificationEmail(params: {
         </div>
       </div>
     `,
-  });
+    });
 
-  return { sent: true };
+    return { sent: true };
+  } catch (err) {
+    console.error("[SIPEN-NUNUKAN] SMTP sendMail error:", err);
+    return { sent: false, reason: "SMTP_SEND_FAILED" };
+  }
 }
