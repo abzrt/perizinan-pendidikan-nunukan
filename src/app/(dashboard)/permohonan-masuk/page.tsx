@@ -23,6 +23,7 @@ import {
   JenisSkBadge,
   StatusSekolahBadge,
 } from "@/components/StatusBadge";
+import { RekapPendaftarPanel } from "@/components/RekapPendaftarPanel";
 
 interface PermitApp {
   id: string;
@@ -85,6 +86,7 @@ export default function PermohonanMasukPage() {
   const [adminNotes, setAdminNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [activeTab, setActiveTab] = useState<"VERIFIKASI" | "REKAP">("VERIFIKASI");
 
   const fetchList = useCallback(async () => {
     setLoading(true);
@@ -175,6 +177,32 @@ export default function PermohonanMasukPage() {
         </Link>
       </div>
 
+      {/* Tab Switcher: Verifikasi vs Rekapan Pendaftar */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab("VERIFIKASI")}
+          className={`rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
+            activeTab === "VERIFIKASI"
+              ? "bg-[#0F2C59] text-white shadow-xs"
+              : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+          }`}
+        >
+          Daftar &amp; Verifikasi Berkas
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("REKAP")}
+          className={`rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
+            activeTab === "REKAP"
+              ? "bg-[#0F2C59] text-white shadow-xs"
+              : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+          }`}
+        >
+          Rekapan Pendaftar ({applications.length})
+        </button>
+      </div>
+
       {/* Status Filter Pills */}
       <div className="flex flex-wrap gap-2">
         {[
@@ -231,6 +259,9 @@ export default function PermohonanMasukPage() {
       )}
 
       {/* Master-Detail Grid */}
+      {activeTab === "REKAP" ? (
+        <RekapPendaftarPanel applications={applications} />
+      ) : (
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left Queue List */}
         <div className="lg:col-span-5 space-y-2.5 max-h-[75vh] overflow-y-auto pr-1">
@@ -522,6 +553,7 @@ export default function PermohonanMasukPage() {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }
