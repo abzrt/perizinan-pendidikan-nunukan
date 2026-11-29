@@ -9,7 +9,9 @@
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts"
+    "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
+    "sync": "node scripts/auto-sync.mjs --once",
+    "auto-sync": "node scripts/auto-sync.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.16.0",

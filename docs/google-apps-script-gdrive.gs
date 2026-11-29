@@ -3,7 +3,7 @@
  * Pasang di https://script.google.com menggunakan akun k2spizindisdik@gmail.com
  */
 
-const PARENT_FOLDER_ID = "GANTI_DENGAN_FOLDER_ID_GOOGLE_DRIVE_ANDA";
+const PARENT_FOLDER_ID = "1EJCek39bSh_w4DCbae0Kfv3OUN55cI7H";
 const UPLOAD_SECRET = "sipen-nunukan-gdrive-2026";
 
 function doPost(e) {
