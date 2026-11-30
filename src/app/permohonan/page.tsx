@@ -38,11 +38,11 @@ export default function PortalPermohonanPage() {
   const [copied, setCopied] = useState(false);
 
   const [form, setForm] = useState({
-    jenisSk: "OPERASIONAL",
+    jenisSk: "PENDIRIAN",
     tipePermohonan: "BARU",
     jenjang: "PAUD",
     subJenjang: "KB",
-    statusSekolah: "SWASTA",
+    statusSekolah: "NEGERI",
 
     applicantName: "",
     applicantPosition: "Ketua Yayasan",
