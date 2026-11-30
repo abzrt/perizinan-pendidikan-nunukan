@@ -12,6 +12,14 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const [mode, setMode] = useState<"LOGIN" | "REGISTER">("LOGIN");
+  const [regName, setRegName] = useState("");
+  const [regNip, setRegNip] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regPassword, setRegPassword] = useState("");
+  const [regCode, setRegCode] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
   async function doLogin(targetEmail: string, targetPassword: string) {
     setError("");
     setLoading(true);
@@ -40,6 +48,45 @@ export default function LoginPage() {
     doLogin(email, password);
   }
 
+  async function handleRegisterAdmin(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setSuccessMsg("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/register-admin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: regName,
+          nip: regNip,
+          email: regEmail,
+          password: regPassword,
+          inviteCode: regCode,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Gagal mendaftarkan admin.");
+        setLoading(false);
+        return;
+      }
+      setSuccessMsg(data.message || "Akun admin berhasil didaftarkan. Silakan masuk.");
+      setEmail(regEmail);
+      setPassword("");
+      setRegName("");
+      setRegNip("");
+      setRegEmail("");
+      setRegPassword("");
+      setRegCode("");
+      setMode("LOGIN");
+    } catch {
+      setError("Terjadi kesalahan jaringan.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-slate-50">
       {/* Left Hero Panel */}
@@ -59,7 +106,7 @@ export default function LoginPage() {
               Pemerintah Kabupaten Nunukan
             </div>
             <div className="text-base font-semibold text-white/95">
-              Dinas Pendidikan Kabupaten Nunukan
+              Dinas Pendidikan
             </div>
           </div>
         </div>
@@ -103,10 +150,48 @@ export default function LoginPage() {
             </p>
           </div>
 
+          <div className="flex rounded-xl bg-slate-200/70 p-1 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("LOGIN");
+                setError("");
+              }}
+              className={`flex-1 rounded-lg py-2 transition cursor-pointer ${
+                mode === "LOGIN"
+                  ? "bg-white text-[#0F2C59] shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Masuk Admin
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("REGISTER");
+                setError("");
+                setSuccessMsg("");
+              }}
+              className={`flex-1 rounded-lg py-2 transition cursor-pointer ${
+                mode === "REGISTER"
+                  ? "bg-white text-[#0F2C59] shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Daftar Admin Baru
+            </button>
+          </div>
+
+          {mode === "LOGIN" ? (
           <form
             onSubmit={handleSubmit}
             className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
           >
+            {successMsg && (
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
+                {successMsg}
+              </div>
+            )}
             {error && (
               <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                 {error}
@@ -115,7 +200,7 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Email Dinas
+                Email
               </label>
               <div className="relative">
                 <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -154,6 +239,92 @@ export default function LoginPage() {
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
+          ) : (
+          <form
+            onSubmit={handleRegisterAdmin}
+            className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3.5"
+          >
+            {error && (
+              <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                {error}
+              </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Nama Lengkap *
+              </label>
+              <input
+                type="text"
+                required
+                value={regName}
+                onChange={(e) => setRegName(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                NIP (Opsional)
+              </label>
+              <input
+                type="text"
+                value={regNip}
+                onChange={(e) => setRegNip(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Email *
+              </label>
+              <input
+                type="email"
+                required
+                value={regEmail}
+                onChange={(e) => setRegEmail(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Kata Sandi (Min. 6 karakter) *
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={regPassword}
+                onChange={(e) => setRegPassword(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Kode Registrasi Admin *
+              </label>
+              <input
+                type="password"
+                required
+                value={regCode}
+                onChange={(e) => setRegCode(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white font-bold text-sm py-2.5 shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              {loading ? "Mendaftarkan..." : "Daftar Admin Baru"}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </form>
+          )}
 
           <div className="rounded-2xl bg-gradient-to-r from-amber-50 to-blue-50 border border-amber-200 p-4 space-y-2.5">
             <div className="text-xs font-extrabold text-[#0F2C59]">
