@@ -257,7 +257,7 @@ export default function PortalPermohonanPage() {
       </header>
 
       {/* Hero Strip */}
-      <section className="bg-gradient-to-br from-[#0F2C59] via-[#133970] to-[#1A4B8F] text-white py-10 px-4 sm:px-6">
+      <section className="bg-gradient-to-br from-[#0F2C59] via-[#133970] to-[#1A4B8F] text-white py-6 sm:py-10 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 mb-3">
             Layanan Perizinan Online • PAUD • TK • SD • SMP (Negeri & Swasta)
@@ -293,7 +293,7 @@ export default function PortalPermohonanPage() {
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
         {submittedCode ? (
           /* SUCCESS RECEIPT CARD */
           <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl overflow-hidden">
@@ -378,7 +378,7 @@ export default function PortalPermohonanPage() {
           /* 4-STEP APPLICATION FORM */
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             {/* Step Progress Bar */}
-            <div className="grid grid-cols-4 border-b border-slate-200 bg-slate-50">
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50">
               {[
                 { n: 1, label: "1. Jenis Layanan" },
                 { n: 2, label: "2. Sekolah & Pemohon" },
@@ -404,7 +404,7 @@ export default function PortalPermohonanPage() {
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-6">
               {error && (
                 <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-bold text-rose-700">
                   {error}

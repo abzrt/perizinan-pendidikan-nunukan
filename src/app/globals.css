@@ -10,9 +10,18 @@
 
 html {
   font-size: 14px;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 13.5px;
+  }
 }
 
 body {
+  overflow-x: hidden;
   background-color: var(--surface);
   color: #0f172a;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";

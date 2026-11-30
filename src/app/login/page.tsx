@@ -43,7 +43,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-slate-50">
       {/* Left Hero Panel */}
-      <div className="lg:col-span-6 xl:col-span-7 bg-gradient-to-br from-[#091B38] via-[#0F2C59] to-[#163B73] text-white p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+      <div className="lg:col-span-6 xl:col-span-7 bg-gradient-to-br from-[#091B38] via-[#0F2C59] to-[#163B73] text-white p-5 sm:p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
         {/* Subtle decorative circles */}
         <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
@@ -64,7 +64,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative z-10 my-10 max-w-xl">
+        <div className="relative z-10 my-5 sm:my-8 lg:my-10 max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 mb-5">
             <Sparkles className="h-3.5 w-3.5" />
             SIPEN-NUNUKAN • Tata Naskah Dinas Digital

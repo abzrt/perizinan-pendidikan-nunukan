@@ -199,7 +199,7 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0 pt-14 lg:pt-0">
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 min-w-0 overflow-x-hidden">{children}</main>
       </div>
     </div>
   );
