@@ -81,7 +81,7 @@ export async function POST(req: Request) {
         ok: true,
         emailSent: mailRes.sent,
         message: mailRes.sent
-          ? `Tautan verifikasi telah dikirim ke ${email}. Silakan buka email Anda untuk mengaktifkan akun sebelum login.`
+          ? `Tautan verifikasi telah dikirim ke ${email}. Silakan cek Kotak Masuk (atau folder Spam / Promosi jika belum muncul) untuk mengaktifkan akun sebelum login.`
           : `Akun berhasil didaftarkan. Klik tautan verifikasi di bawah untuk mengaktifkan akun Anda (konfigurasikan SMTP di .env untuk pengiriman email otomatis).`,
         previewVerifyUrl: mailRes.sent ? undefined : verifyUrl,
       },

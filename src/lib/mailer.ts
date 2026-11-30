@@ -30,8 +30,19 @@ export async function sendVerificationEmail(params: {
   try {
     await transporter.sendMail({
       from,
+      replyTo: user,
       to: params.to,
       subject: "Verifikasi & Aktivasi Akun Pemohon — SIPEN Dinas Pendidikan Kab. Nunukan",
+      text: [
+        `Yth. ${params.name},`,
+        "",
+        "Terima kasih telah mendaftar pada Portal Perizinan Satuan Pendidikan Kabupaten Nunukan (SIPEN-NUNUKAN).",
+        "Silakan buka tautan berikut untuk memverifikasi alamat email dan mengaktifkan akun Anda:",
+        params.verifyUrl,
+        "",
+        "Tautan ini berlaku selama 24 jam.",
+        "Hormat kami, Dinas Pendidikan Kabupaten Nunukan",
+      ].join("\n"),
       html: `
       <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
         <div style="background: #0F2C59; color: #ffffff; padding: 20px 24px;">
