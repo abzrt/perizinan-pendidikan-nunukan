@@ -114,7 +114,7 @@ function build16Templates() {
 }
 
 async function main() {
-  console.log("Seeding database SIPEN-NUNUKAN...");
+  console.log("Seeding database SI-PENDIK...");
 
   // 1. App Setting
   const setting = await prisma.appSetting.upsert({
@@ -631,7 +631,7 @@ async function main() {
     });
   }
 
-  console.log("Seed SIPEN-NUNUKAN selesai!");
+  console.log("Seed SI-PENDIK selesai!");
 }
 
 main()

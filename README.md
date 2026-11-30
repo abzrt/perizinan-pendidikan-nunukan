@@ -1,4 +1,4 @@
-# SIPEN-NUNUKAN — Aplikasi Perizinan Pendidikan Kabupaten Nunukan
+# SI-PENDIK: Sistem Perizinan Satuan Pendidikan
 
 Aplikasi berbasis web *full-stack* untuk penyusunan, verifikasi berjenjang, dan penerbitan **SK Izin Pendirian** serta **SK Izin Operasional** satuan pendidikan jenjang **PAUD, TK, SD, dan SMP (Negeri & Swasta)** di lingkungan **Dinas Pendidikan Kabupaten Nunukan, Kalimantan Utara**.
 

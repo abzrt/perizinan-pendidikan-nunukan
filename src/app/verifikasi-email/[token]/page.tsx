@@ -51,7 +51,7 @@ export default async function VerifikasiEmailPage({
           </div>
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider opacity-90">
-              SIPEN-NUNUKAN • Verifikasi Email
+              SI-PENDIK • Verifikasi Email
             </div>
             <h1 className="text-lg font-extrabold mt-0.5">
               {status === "success"

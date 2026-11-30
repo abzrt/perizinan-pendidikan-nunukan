@@ -10,9 +10,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SIPEN-NUNUKAN | Perizinan Pendidikan Kabupaten Nunukan",
+  title: "SI-PENDIK: Sistem Perizinan Satuan Pendidikan",
   description:
-    "Sistem Informasi Pembuatan SK Izin Pendirian dan SK Izin Operasional Satuan Pendidikan PAUD, TK, SD, SMP Negeri dan Swasta — Dinas Pendidikan Kabupaten Nunukan.",
+    "SI-PENDIK: Sistem Perizinan Satuan Pendidikan — Pembuatan SK Izin Pendirian dan SK Izin Operasional Satuan Pendidikan PAUD, TK, SD, SMP Negeri dan Swasta Dinas Pendidikan Kabupaten Nunukan.",
 };
 
 export default function RootLayout({

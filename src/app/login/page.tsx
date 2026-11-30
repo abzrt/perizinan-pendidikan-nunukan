@@ -114,10 +114,10 @@ export default function LoginPage() {
         <div className="relative z-10 my-5 sm:my-8 lg:my-10 max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 mb-5">
             <Sparkles className="h-3.5 w-3.5" />
-            SIPEN-NUNUKAN • Tata Naskah Dinas Digital
+            SI-PENDIK • Tata Naskah Dinas Digital
           </span>
           <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-            Sistem Perizinan Satuan Pendidikan Kabupaten Nunukan
+            SI-PENDIK: Sistem Perizinan Satuan Pendidikan
           </h1>
           <p className="mt-4 text-slate-300 text-sm lg:text-base leading-relaxed">
             Platform terpadu penyusunan, verifikasi berjenjang, dan penerbitan{" "}
@@ -144,7 +144,7 @@ export default function LoginPage() {
       <div className="lg:col-span-6 xl:col-span-5 flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md space-y-6">
           <div>
-            <h2 className="text-2xl font-extrabold text-slate-900">Masuk ke SIPEN</h2>
+            <h2 className="text-2xl font-extrabold text-slate-900">Masuk ke SI-PENDIK</h2>
             <p className="text-sm text-slate-500 mt-1">
               Gunakan akun pegawai Dinas Pendidikan Kabupaten Nunukan.
             </p>

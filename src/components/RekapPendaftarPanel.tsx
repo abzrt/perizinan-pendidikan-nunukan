@@ -130,7 +130,7 @@ export function RekapPendaftarPanel({
       XLSX.utils.book_append_sheet(wb, ws3, "Akun Pemohon");
 
       const today = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `Rekap_Pendaftar_SIPEN_${today}.xlsx`);
+      XLSX.writeFile(wb, `Rekap_Pendaftar_SI-PENDIK_${today}.xlsx`);
     } finally {
       setExporting(false);
     }

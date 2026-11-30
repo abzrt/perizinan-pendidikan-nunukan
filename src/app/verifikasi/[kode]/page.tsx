@@ -37,7 +37,7 @@ export default async function VerifikasiDetailPage({
           </Link>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
             <ShieldCheck className="h-4 w-4 text-amber-600" />
-            SIPEN-NUNUKAN
+            SI-PENDIK
           </div>
         </div>
 

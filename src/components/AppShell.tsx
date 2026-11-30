@@ -67,7 +67,7 @@ export function AppShell({
           />
           <div className="min-w-0">
             <div className="text-sm font-extrabold tracking-wide text-white truncate">
-              SIPEN-NUNUKAN
+              SI-PENDIK
             </div>
             <div className="text-[11px] text-amber-300/90 font-medium truncate">
               Dinas Pendidikan Kab. Nunukan
@@ -146,7 +146,7 @@ export function AppShell({
       <div className="no-print lg:hidden fixed top-0 inset-x-0 h-14 bg-[#0F2C59] text-white flex items-center justify-between px-4 z-40 shadow">
         <div className="flex items-center gap-2.5">
           <img src="/assets/logo-nunukan.png" alt="Logo" className="h-7 w-auto" />
-          <span className="font-bold text-sm tracking-wide">SIPEN-NUNUKAN</span>
+          <span className="font-bold text-sm tracking-wide">SI-PENDIK</span>
         </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -165,7 +165,7 @@ export function AppShell({
           />
           <div className="relative w-64 max-w-[80vw] bg-[#0F2C59] text-white flex flex-col p-4 z-10">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <span className="font-extrabold text-sm">SIPEN-NUNUKAN</span>
+              <span className="font-extrabold text-sm">SI-PENDIK</span>
               <button onClick={() => setMobileOpen(false)}>
                 <X className="h-5 w-5" />
               </button>

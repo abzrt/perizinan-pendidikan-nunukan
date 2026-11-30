@@ -11,11 +11,11 @@ export async function sendVerificationEmail(params: {
   const pass = process.env.SMTP_PASS?.trim().replace(/^"|"$/g, "");
   const from =
     process.env.SMTP_FROM?.trim().replace(/^"|"$/g, "") ||
-    `"SIPEN-NUNUKAN (Dinas Pendidikan)" <${user || "no-reply@nunukankab.go.id"}>`;
+    `"SI-PENDIK (Dinas Pendidikan)" <${user || "no-reply@nunukankab.go.id"}>`;
 
   if (!host || !user || !pass) {
     console.log(
-      `[SIPEN-NUNUKAN] Link Verifikasi Email untuk ${params.to}: ${params.verifyUrl}`
+      `[SI-PENDIK] Link Verifikasi Email untuk ${params.to}: ${params.verifyUrl}`
     );
     return { sent: false, reason: "SMTP_NOT_CONFIGURED" };
   }
@@ -32,11 +32,11 @@ export async function sendVerificationEmail(params: {
       from,
       replyTo: user,
       to: params.to,
-      subject: "Verifikasi & Aktivasi Akun Pemohon — SIPEN Dinas Pendidikan Kab. Nunukan",
+      subject: "Verifikasi & Aktivasi Akun Pemohon — SI-PENDIK: Sistem Perizinan Satuan Pendidikan",
       text: [
         `Yth. ${params.name},`,
         "",
-        "Terima kasih telah mendaftar pada Portal Perizinan Satuan Pendidikan Kabupaten Nunukan (SIPEN-NUNUKAN).",
+        "Terima kasih telah mendaftar pada SI-PENDIK: Sistem Perizinan Satuan Pendidikan Kabupaten Nunukan.",
         "Silakan buka tautan berikut untuk memverifikasi alamat email dan mengaktifkan akun Anda:",
         params.verifyUrl,
         "",
@@ -51,7 +51,7 @@ export async function sendVerificationEmail(params: {
         </div>
         <div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
           <p>Yth. <strong>${params.name}</strong>,</p>
-          <p>Terima kasih telah mendaftar pada Portal Perizinan Satuan Pendidikan Kabupaten Nunukan (<strong>SIPEN-NUNUKAN</strong>).</p>
+          <p>Terima kasih telah mendaftar pada <strong>SI-PENDIK: Sistem Perizinan Satuan Pendidikan</strong> Kabupaten Nunukan.</p>
           <p>Silakan klik tombol di bawah ini untuk memverifikasi alamat email dan mengaktifkan akun Anda agar dapat login:</p>
           <p style="text-align: center; margin: 24px 0;">
             <a href="${params.verifyUrl}" style="display: inline-block; background: #d97706; color: #ffffff; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 8px;">
@@ -67,7 +67,7 @@ export async function sendVerificationEmail(params: {
 
     return { sent: true };
   } catch (err) {
-    console.error("[SIPEN-NUNUKAN] SMTP sendMail error:", err);
+    console.error("[SI-PENDIK] SMTP sendMail error:", err);
     return { sent: false, reason: "SMTP_SEND_FAILED" };
   }
 }

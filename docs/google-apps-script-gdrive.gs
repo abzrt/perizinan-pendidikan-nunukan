@@ -1,5 +1,5 @@
 /**
- * SIPEN-NUNUKAN — Google Drive Upload Bridge (Apps Script Web App)
+ * SI-PENDIK — Google Drive Upload Bridge (Apps Script Web App)
  * Pasang di https://script.google.com menggunakan akun k2spizindisdik@gmail.com
  */
 
@@ -33,7 +33,7 @@ function doPost(e) {
     );
 
     const file = targetFolder.createFile(blob);
-    // Agar petugas Dinas dapat langsung klik & melihat berkas dari aplikasi SIPEN
+    // Agar petugas Dinas dapat langsung klik & melihat berkas dari aplikasi SI-PENDIK
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 
     return ContentService.createTextOutput(
