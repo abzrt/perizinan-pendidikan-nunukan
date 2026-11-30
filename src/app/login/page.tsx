@@ -79,23 +79,6 @@ export default function LoginPage() {
             <strong className="text-amber-300">PAUD, TK, SD, dan SMP</strong> (Negeri &
             Swasta) di 21 Kecamatan se-Kabupaten Nunukan.
           </p>
-
-          <div className="mt-8 grid sm:grid-cols-2 gap-3.5 text-sm">
-            {[
-              "16 Matriks Template Baku Tata Naskah Dinas",
-              "Live Preview Kertas F4 & A4 + Export DOCX/PDF",
-              "Penomoran SK Otomatis & Anti Nomor Ganda",
-              "QR Code Verifikasi Keaslian SK Publik",
-            ].map((feat) => (
-              <div
-                key={feat}
-                className="flex items-start gap-2.5 rounded-xl bg-white/5 border border-white/10 p-3"
-              >
-                <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <span className="text-slate-200 text-xs leading-relaxed">{feat}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-slate-400">
