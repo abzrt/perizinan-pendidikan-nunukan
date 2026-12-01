@@ -258,7 +258,7 @@ export default function PortalPermohonanPage() {
 
       {/* Hero Strip */}
       <section className="bg-gradient-to-br from-[#0F2C59] via-[#133970] to-[#1A4B8F] text-white py-6 sm:py-10 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 mb-3">
             Layanan Perizinan Online • PAUD • TK • SD • SMP (Negeri & Swasta)
           </div>
@@ -293,7 +293,7 @@ export default function PortalPermohonanPage() {
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
         {submittedCode ? (
           /* SUCCESS RECEIPT CARD */
           <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl overflow-hidden">
