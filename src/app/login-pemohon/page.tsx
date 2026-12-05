@@ -82,7 +82,7 @@ export default function LoginPemohonPage() {
         {/* Header */}
         <div className="flex flex-col items-center text-center">
           <img
-            src="/assets/logo-nunukan.png?v=2"
+            src="/assets/logo-sipendik-icon.png"
             alt="Lambang Kabupaten Nunukan"
             className="h-14 w-auto object-contain mb-3"
           />

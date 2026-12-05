@@ -65,7 +65,7 @@ export function AppShell({
         <div className="flex items-center gap-5 min-w-0">
           <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
             <img
-              src="/assets/logo-nunukan.png?v=2"
+              src="/assets/logo-sipendik-icon.png"
               alt="Logo Kab. Nunukan"
               className="h-8 w-auto object-contain"
             />
@@ -172,7 +172,7 @@ export function AppShell({
           <div className="relative w-72 max-w-[82vw] bg-white text-[#111315] flex flex-col p-4 z-10 shadow-2xl border-r border-[#E8EAEF]">
             <div className="flex items-center justify-between pb-4 border-b border-[#E8EAEF]">
               <div className="flex items-center gap-2">
-                <img src="/assets/logo-nunukan.png?v=2" alt="Logo" className="h-7 w-auto" />
+                <img src="/assets/logo-sipendik-icon.png" alt="Logo" className="h-7 w-auto" />
                 <span className="font-extrabold text-sm">SI-PENDIK</span>
               </div>
               <button

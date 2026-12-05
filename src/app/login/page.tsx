@@ -46,7 +46,7 @@ export default function LoginPage() {
       <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] px-4 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <img
-            src="/assets/logo-nunukan.png?v=2"
+            src="/assets/logo-sipendik-icon.png"
             alt="Lambang Kabupaten Nunukan"
             className="h-8 w-auto object-contain"
           />
@@ -77,7 +77,7 @@ export default function LoginPage() {
         <div className="lg:col-span-7 sentinel-card p-6 sm:p-10 flex flex-col justify-between gap-8">
           <div className="flex items-center gap-3.5">
             <img
-              src="/assets/logo-nunukan.png?v=2"
+              src="/assets/logo-sipendik-icon.png"
               alt="Lambang Kabupaten Nunukan"
               className="h-12 w-auto object-contain shrink-0"
             />
