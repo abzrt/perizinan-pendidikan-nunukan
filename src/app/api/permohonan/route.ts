@@ -90,6 +90,8 @@ export async function POST(req: Request) {
     const applicantPosition = getStr("applicantPosition");
     const applicantPhone = getStr("applicantPhone");
     const applicantEmail = getStr("applicantEmail");
+    const applicantNik = getStr("applicantNik");
+    const applicantNpwp = getStr("applicantNpwp");
     const schoolName = getStr("schoolName");
     const npsn = getStr("npsn");
     const principalName = getStr("principalName");
@@ -213,6 +215,8 @@ export async function POST(req: Request) {
         applicantPosition,
         applicantPhone,
         applicantEmail,
+        applicantNik,
+        applicantNpwp,
         schoolName,
         npsn,
         principalName,

@@ -191,6 +191,8 @@ model PermitApplication {
   applicantPosition   String                @default("") // Ketua Yayasan / Kepala Sekolah / Perwakilan
   applicantPhone      String
   applicantEmail      String                @default("")
+  applicantNik        String                @default("")
+  applicantNpwp       String                @default("")
 
   // Identitas Satuan Pendidikan yang Diajukan
   schoolName          String

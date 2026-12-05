@@ -50,6 +50,8 @@ export default function PortalPermohonanPage() {
     applicantPosition: "Ketua Yayasan",
     applicantPhone: "",
     applicantEmail: "",
+    applicantNik: "",
+    applicantNpwp: "",
 
     schoolName: "",
     npsn: "",
@@ -713,6 +715,32 @@ export default function PortalPermohonanPage() {
                             setForm({ ...form, applicantEmail: e.target.value })
                           }
                           placeholder="email@sekolah.sch.id"
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          NIK
+                        </label>
+                        <input
+                          value={form.applicantNik}
+                          onChange={(e) =>
+                            setForm({ ...form, applicantNik: e.target.value })
+                          }
+                          placeholder="16 digit NIK"
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          No. NPWP
+                        </label>
+                        <input
+                          value={form.applicantNpwp}
+                          onChange={(e) =>
+                            setForm({ ...form, applicantNpwp: e.target.value })
+                          }
+                          placeholder="Contoh: 00.000.000.0-000.000"
                           className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
                         />
                       </div>

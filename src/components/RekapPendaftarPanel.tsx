@@ -16,6 +16,8 @@ export interface RekapPermitApp {
   applicantPosition: string;
   applicantPhone: string;
   applicantEmail: string;
+  applicantNik?: string;
+  applicantNpwp?: string;
   schoolName: string;
   npsn: string;
   principalName: string;
@@ -93,6 +95,8 @@ export function RekapPendaftarPanel({
         "Tipe Permohonan": a.tipePermohonan,
         Kecamatan: a.district?.name || "-",
         "Nama Pemohon": a.applicantName,
+        NIK: a.applicantNik || "-",
+        "No. NPWP": a.applicantNpwp || "-",
         "No. HP/WA": a.applicantPhone,
         Email: a.applicantEmail || "-",
         "Jumlah Berkas": a.documents.length,
