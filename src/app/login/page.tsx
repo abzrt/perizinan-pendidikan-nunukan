@@ -50,10 +50,7 @@ export default function LoginPage() {
             alt="Logo SI-PENDIK"
             className="h-10 w-auto object-contain"
           />
-          <div className="leading-tight">
-            <div className="text-xs font-extrabold tracking-tight text-[#111315]">SI-PENDIK</div>
-            <div className="text-[10px] font-medium text-[#6B7280]">Dinas Pendidikan • Kab. Nunukan</div>
-          </div>
+          <span className="text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
         </div>
         <div className="flex items-center gap-2">
           <Link

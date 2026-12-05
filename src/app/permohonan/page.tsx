@@ -219,14 +219,9 @@ export default function PortalPermohonanPage() {
               alt="Logo SI-PENDIK"
               className="h-10 w-auto object-contain shrink-0"
             />
-            <div className="min-w-0 leading-tight">
-              <div className="text-xs font-extrabold tracking-tight text-[#111315] truncate">
-                SI-PENDIK
-              </div>
-              <div className="text-[10px] font-medium text-[#6B7280] truncate">
-                Dinas Pendidikan • Kabupaten Nunukan
-              </div>
-            </div>
+            <span className="text-sm font-extrabold tracking-tight text-[#111315] truncate">
+              SI-PENDIK
+            </span>
           </Link>
 
           <nav className="flex items-center gap-2 text-xs font-semibold">
