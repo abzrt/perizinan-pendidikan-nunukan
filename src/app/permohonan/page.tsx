@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   FileText,
@@ -30,6 +31,7 @@ interface District {
 }
 
 export default function PortalPermohonanPage() {
+  const router = useRouter();
   const [districts, setDistricts] = useState<District[]>([]);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [submitting, setSubmitting] = useState(false);
@@ -79,6 +81,12 @@ export default function PortalPermohonanPage() {
   const [convertingKey, setConvertingKey] = useState<string | null>(null);
 
   useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => {
+        if (!r.ok) router.replace("/login");
+      })
+      .catch(() => {});
+
     fetch("/api/master/bootstrap")
       .then((r) => r.json())
       .then((d) => {
