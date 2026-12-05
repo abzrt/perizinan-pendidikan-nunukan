@@ -17,9 +17,9 @@ export default function LacakPermohonanIndexPage() {
 
   return (
     <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
-      <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] px-4 sm:px-6 flex items-center justify-between">
-        <div className="max-w-6xl w-full mx-auto flex items-center justify-between">
-          <Link href="/permohonan" className="flex items-center gap-0.5">
+      <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF]">
+        <div className="max-w-6xl w-full h-full mx-auto px-4 sm:px-6 flex items-center justify-between">
+          <Link href="/permohonan" className="flex items-center gap-0.5 -ml-1.5">
             <img src="/assets/logo-sipendik-icon.png?v=3" alt="Logo SI-PENDIK" className="h-13 w-auto object-contain" />
             <span className="-ml-1 text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
           </Link>

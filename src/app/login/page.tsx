@@ -43,22 +43,24 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
       {/* Top White Floating Header Bar */}
-      <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex items-center gap-0.5">
-          <img
-            src="/assets/logo-sipendik-icon.png?v=3"
-            alt="Logo SI-PENDIK"
-            className="h-13 w-auto object-contain"
-          />
-          <span className="-ml-1 text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
+      <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF]">
+        <div className="max-w-6xl w-full h-full mx-auto px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-0.5 -ml-1.5">
+            <img
+              src="/assets/logo-sipendik-icon.png?v=3"
+              alt="Logo SI-PENDIK"
+              className="h-13 w-auto object-contain"
+            />
+            <span className="-ml-1 text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
+          </div>
+          <Link
+            href="/verifikasi"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] hover:bg-[#272A30] text-white px-3.5 py-1.5 text-xs font-semibold transition"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#C7F464]" />
+            Cek QR SK
+          </Link>
         </div>
-        <Link
-          href="/verifikasi"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] hover:bg-[#272A30] text-white px-3.5 py-1.5 text-xs font-semibold transition"
-        >
-          <ShieldCheck className="h-3.5 w-3.5 text-[#C7F464]" />
-          Cek QR SK
-        </Link>
       </header>
 
       <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-12 grid lg:grid-cols-12 gap-6 items-center">
