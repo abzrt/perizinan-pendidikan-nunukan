@@ -515,7 +515,7 @@ export default function PermohonanMasukPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => updateStatus("DIPERIKSA")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3.5 py-2 cursor-pointer transition"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-3.5 py-2 cursor-pointer transition"
                     >
                       <Clock className="h-3.5 w-3.5" />
                       Tandai Sedang Diverifikasi

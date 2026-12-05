@@ -277,7 +277,7 @@ export default function SkDetailPage({
           {doc.jenisSk === "OPERASIONAL" && doc.workflowStatus === "TERBIT" && (
             <Link
               href={`/sk/buat?renewFrom=${doc.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3.5 py-2.5 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-3.5 py-2.5 transition"
             >
               <RefreshCw className="h-4 w-4" />
               Perpanjang SK
@@ -335,7 +335,7 @@ export default function SkDetailPage({
                 <button
                   disabled={busy}
                   onClick={() => runWorkflow("SUBMIT_VERIFY")}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2.5 cursor-pointer transition disabled:opacity-60"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold py-2.5 cursor-pointer transition disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   Ajukan ke Verifikator Bidang

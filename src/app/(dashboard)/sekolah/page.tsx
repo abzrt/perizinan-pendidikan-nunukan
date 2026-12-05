@@ -424,7 +424,7 @@ export default function SekolahPage() {
                           <div className="inline-flex items-center gap-1.5">
                             <Link
                               href={`/sk/buat?schoolId=${s.id}`}
-                              className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-2.5 py-1.5 transition"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-2.5 py-1.5 transition"
                             >
                               <FilePlus2 className="h-3.5 w-3.5" />
                               Buat SK

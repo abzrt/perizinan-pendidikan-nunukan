@@ -123,10 +123,10 @@ export default function LoginPemohonPage() {
                 setMode("register");
                 setError("");
               }}
-              className={`py-3.5 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 border-b-2 transition cursor-pointer ${
+              className={`py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mode === "register"
-                  ? "border-[#111315] text-[#111315] bg-white"
-                  : "border-transparent text-slate-500 hover:text-slate-800"
+                  ? "bg-[#111315] text-white shadow-xs"
+                  : "text-[#6B7280] hover:text-[#111315] hover:bg-white"
               }`}
             >
               <UserPlus className="h-3.5 w-3.5" />
@@ -171,7 +171,7 @@ export default function LoginPemohonPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Contoh: Siti Aminah, S.Pd."
-                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
+                      className="w-full rounded-full border border-[#E2E5EC] bg-[#F8F9FB] focus:bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/15 focus:border-[#111315] transition"
                     />
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export default function LoginPemohonPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="0812xxxxxxxx"
-                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
+                      className="w-full rounded-full border border-[#E2E5EC] bg-[#F8F9FB] focus:bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/15 focus:border-[#111315] transition"
                     />
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function LoginPemohonPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="pemohon@sekolah.sch.id"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
+                  className="w-full rounded-full border border-[#E2E5EC] bg-[#F8F9FB] focus:bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/15 focus:border-[#111315] transition"
                 />
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function LoginPemohonPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimal 6 karakter"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
+                  className="w-full rounded-full border border-[#E2E5EC] bg-[#F8F9FB] focus:bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/15 focus:border-[#111315] transition"
                 />
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function LoginPemohonPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm py-2.5 shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 rounded-full bg-[#111315] hover:bg-[#272A30] text-white font-bold text-sm py-2.5 shadow-xs transition cursor-pointer disabled:opacity-60"
             >
               {loading
                 ? "Memproses..."

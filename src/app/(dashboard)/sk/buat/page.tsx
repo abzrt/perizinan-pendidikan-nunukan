@@ -688,7 +688,7 @@ function SkBuilderContent() {
             type="button"
             disabled={saving}
             onClick={() => handleSave("VERIFIKASI")}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3.5 py-2 shadow-xs cursor-pointer transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-3.5 py-2 shadow-xs cursor-pointer transition"
           >
             <Send className="h-3.5 w-3.5" />
             Ajukan Verifikasi

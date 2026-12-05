@@ -71,12 +71,12 @@ export function AutoRefreshUpdater() {
   if (!updateAvailable) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-xl border border-amber-300 bg-[#111315] px-4 py-3 text-sm text-white shadow-xl">
+    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full border border-[#E8EAEF] bg-[#111315] px-4 py-2.5 text-xs font-medium text-white shadow-xl">
       <span>Pembaruan versi terbaru aplikasi tersedia.</span>
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[#C7F464] px-3 py-1.5 text-xs font-bold text-[#1A2E05] transition hover:bg-[#b8ec4f] cursor-pointer"
       >
         <RefreshCw className="h-3.5 w-3.5" />
         Perbarui

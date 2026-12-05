@@ -367,7 +367,7 @@ export default function LacakPermohonanDetailPage({
                 <button
                   type="submit"
                   disabled={uploading}
-                  className="rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-5 py-2.5 cursor-pointer disabled:opacity-60"
+                  className="rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-5 py-2.5 cursor-pointer disabled:opacity-60"
                 >
                   {uploading ? "Mengunggah..." : "Kirim Berkas Perbaikan"}
                 </button>
