@@ -6,7 +6,7 @@ import { createSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { email, password } = body;
+    const { email, password, portal } = body;
 
     if (!email || !password) {
       return NextResponse.json(
@@ -40,6 +40,20 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: "Akun tidak ditemukan atau tidak aktif." },
         { status: 401 }
+      );
+    }
+
+    if (portal === "PEGAWAI" && user.role === "PEMOHON") {
+      return NextResponse.json(
+        { error: "Akun ini adalah akun Pemohon. Silakan masuk melalui halaman Login Pemohon." },
+        { status: 403 }
+      );
+    }
+
+    if (portal === "PEMOHON" && user.role !== "PEMOHON") {
+      return NextResponse.json(
+        { error: "Akun ini adalah akun Pegawai/Admin Dinas. Silakan masuk melalui tombol Login Pegawai / Admin." },
+        { status: 403 }
       );
     }
 
