@@ -172,28 +172,6 @@ export default function DashboardPage() {
             Perpanjangan: <strong className="font-mono text-[#111315]">{data.kpi.expiringCount}</strong>
           </span>
         </div>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/permohonan-masuk"
-            className="inline-flex items-center gap-2 rounded-full bg-[#111315] hover:bg-[#272A30] text-white font-semibold text-xs px-4 py-2 shadow-xs transition"
-          >
-            <Inbox className="h-3.5 w-3.5" />
-            Permohonan Masuk
-            {(data.kpi.pendingApplications || 0) > 0 && (
-              <span className="rounded-full bg-[#C7F464] text-[#1A2E05] text-[10px] font-extrabold px-1.5 py-0.5 font-mono">
-                {data.kpi.pendingApplications}
-              </span>
-            )}
-          </Link>
-          <Link
-            href="/sekolah"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#F8F9FB] border border-[#E2E5EC] text-[#111315] font-semibold text-xs px-4 py-2 transition"
-          >
-            <School className="h-3.5 w-3.5 text-[#6B7280]" />
-            Data Sekolah
-          </Link>
-        </div>
       </div>
 
       {/* Main 3-Column Bento Workspace */}
@@ -204,9 +182,6 @@ export default function DashboardPage() {
             <span className="text-xs font-bold text-[#6B7280] uppercase tracking-wider">
               Antrean &amp; Terbaru
             </span>
-            <Link href="/sk" className="text-[11px] font-semibold text-[#111315] hover:underline">
-              Semua →
-            </Link>
           </div>
 
           {leftList.length === 0 ? (
@@ -391,14 +366,6 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-
-          <Link
-            href="/permohonan-masuk"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold py-2.5 px-4 transition"
-          >
-            Buka Rekapan Pendaftar
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
       </div>
 
@@ -454,13 +421,6 @@ export default function DashboardPage() {
                 className="rounded-full border border-[#E2E5EC] bg-[#F8F9FB] focus:bg-white pl-8 pr-3.5 py-1.5 text-xs text-[#111315] focus:outline-none focus:border-[#111315] w-48 sm:w-56 transition"
               />
             </div>
-            <Link
-              href="/sk"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E5EC] bg-white hover:bg-[#F4F5F7] text-[#111315] text-xs font-semibold px-3.5 py-1.5 transition"
-            >
-              Semua SK
-              <ArrowRight className="h-3 w-3" />
-            </Link>
           </div>
         </div>
 

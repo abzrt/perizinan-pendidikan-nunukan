@@ -94,13 +94,6 @@ export default function SkListPage() {
             Daftar seluruh SK Izin Pendirian & Operasional PAUD, TK, SD, SMP Negeri & Swasta
           </p>
         </div>
-        <Link
-          href="/sk/buat"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white font-bold text-sm px-4 py-2.5 shadow transition"
-        >
-          <FilePlus2 className="h-4 w-4 text-amber-400" />
-          Buat SK Baru
-        </Link>
       </div>
 
       {/* Filters */}

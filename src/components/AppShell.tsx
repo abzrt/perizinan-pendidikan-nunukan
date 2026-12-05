@@ -140,28 +140,6 @@ export function AppShell({
         </div>
       </header>
 
-      {/* Slim Floating Left Icon Rail (Desktop — Sentinel Signature) */}
-      <aside className="no-print hidden lg:flex fixed left-3.5 top-18 w-12 bg-white rounded-full border border-[#E8EAEF] shadow-[0_2px_12px_rgba(15,23,42,0.04)] flex-col items-center py-2.5 gap-1.5 z-30">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={item.label}
-              className={`h-9 w-9 rounded-full flex items-center justify-center transition-all ${
-                active
-                  ? "bg-[#111315] text-white shadow-sm"
-                  : "text-[#6B7280] hover:bg-[#F4F5F7] hover:text-[#111315]"
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-            </Link>
-          );
-        })}
-      </aside>
-
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="no-print lg:hidden fixed inset-0 z-50 flex">
@@ -215,7 +193,7 @@ export function AppShell({
       )}
 
       {/* Main Content */}
-      <div className="flex-1 lg:pl-18 flex flex-col min-w-0 pt-14">
+      <div className="flex-1 flex flex-col min-w-0 pt-14">
         <main className="flex-1 min-w-0 overflow-x-hidden">{children}</main>
       </div>
     </div>

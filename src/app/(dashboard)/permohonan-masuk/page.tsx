@@ -167,14 +167,6 @@ export default function PermohonanMasukPage() {
             Verifikasi pengajuan dari sekolah/yayasan dan konversi 1-klik menjadi Draft SK resmi
           </p>
         </div>
-        <Link
-          href="/permohonan"
-          target="_blank"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold px-4 py-2.5 shadow-xs transition"
-        >
-          <ExternalLink className="h-3.5 w-3.5 text-[#111315]" />
-          Buka Portal Pemohon Publik
-        </Link>
       </div>
 
       {/* Tab Switcher: Verifikasi vs Rekapan Pendaftar */}
