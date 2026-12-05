@@ -52,6 +52,13 @@ export default function LoginPage() {
           />
           <span className="text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
         </div>
+        <Link
+          href="/verifikasi"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] hover:bg-[#272A30] text-white px-3.5 py-1.5 text-xs font-semibold transition"
+        >
+          <ShieldCheck className="h-3.5 w-3.5 text-[#C7F464]" />
+          Cek QR SK
+        </Link>
       </header>
 
       <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-12 grid lg:grid-cols-12 gap-6 items-center">
