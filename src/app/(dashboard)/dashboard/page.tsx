@@ -143,7 +143,7 @@ export default function DashboardPage() {
       : data.recentDocuments.slice(0, 5);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-5 lg:py-6 max-w-7xl mx-auto space-y-5">
+    <div className="w-full px-5 sm:px-8 lg:px-10 py-5 lg:py-6 space-y-5">
       {/* Top Pill Context Strip (Sentinel Header Bar) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">

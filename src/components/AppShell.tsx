@@ -62,7 +62,7 @@ export function AppShell({
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#111315]">
       {/* Top White Floating Header Bar (Sentinel Style) */}
       <header className="no-print fixed top-0 inset-x-0 h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] z-40">
-        <div className="max-w-7xl w-full h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full h-full px-5 sm:px-8 lg:px-10 flex items-center justify-between">
         <div className="flex items-center gap-5 min-w-0">
           <Link href="/dashboard" className="flex items-center gap-0.5 -ml-1.5 shrink-0">
             <img

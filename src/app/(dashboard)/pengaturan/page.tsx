@@ -195,7 +195,7 @@ export default function PengaturanPage() {
   }
 
   return (
-    <div className="p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-5 sm:px-8 lg:px-10 py-6 space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">
           Pengaturan Instansi & Master 16 Template SK

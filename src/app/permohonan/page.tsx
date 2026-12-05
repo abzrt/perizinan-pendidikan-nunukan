@@ -212,7 +212,7 @@ export default function PortalPermohonanPage() {
     <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
       {/* Top White Floating Header Bar (Sentinel Style) */}
       <header className="bg-white/95 backdrop-blur border-b border-[#E8EAEF] sticky top-0 z-30">
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="w-full px-5 sm:px-8 lg:px-10 h-14 flex items-center justify-between gap-4">
           <Link href="/permohonan" className="flex items-center gap-0.5 -ml-1.5 min-w-0">
             <img
               src="/assets/logo-sipendik-icon.png?v=3"
@@ -252,8 +252,8 @@ export default function PortalPermohonanPage() {
       </header>
 
       {/* Clean Light Hero Strip */}
-      <section className="pt-6 sm:pt-8 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto sentinel-card p-5 sm:p-7">
+      <section className="pt-6 sm:pt-8 px-5 sm:px-8 lg:px-10">
+        <div className="w-full sentinel-card p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center rounded-full bg-[#C7F464] text-[#1A2E05] px-3 py-1 text-[11px] font-bold">
               Layanan Perizinan Online
@@ -301,7 +301,7 @@ export default function PortalPermohonanPage() {
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
+      <main className="flex-1 w-full px-5 sm:px-8 lg:px-10 py-5 sm:py-8">
         {submittedCode ? (
           /* SUCCESS RECEIPT CARD */
           <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl overflow-hidden">

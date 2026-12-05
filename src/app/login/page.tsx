@@ -44,7 +44,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
       {/* Top White Floating Header Bar */}
       <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF]">
-        <div className="max-w-6xl w-full h-full mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <div className="w-full h-full px-5 sm:px-8 lg:px-10 flex items-center justify-between">
           <div className="flex items-center gap-0.5 -ml-1.5">
             <img
               src="/assets/logo-sipendik-icon.png?v=3"
@@ -63,7 +63,7 @@ export default function LoginPage() {
         </div>
       </header>
 
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-12 grid lg:grid-cols-12 gap-6 items-center">
+      <div className="flex-1 w-full px-5 sm:px-8 lg:px-10 py-8 lg:py-12 grid lg:grid-cols-12 gap-6 items-center">
         {/* Left Clean Light Hero Card */}
         <div className="lg:col-span-7 sentinel-card p-6 sm:p-10 flex flex-col justify-between gap-8">
           <div className="flex items-center gap-3.5">
