@@ -77,7 +77,7 @@ export default function LoginPage() {
         <div className="lg:col-span-7 sentinel-card p-6 sm:p-10 flex flex-col justify-between gap-8">
           <div className="flex items-center gap-3.5">
             <img
-              src="/assets/logo-sipendik-icon.png"
+              src="/assets/logo-nunukan.png?v=2"
               alt="Lambang Kabupaten Nunukan"
               className="h-12 w-auto object-contain shrink-0"
             />
