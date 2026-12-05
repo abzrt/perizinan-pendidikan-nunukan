@@ -114,15 +114,8 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#ECEEF2] text-xs text-[#6B7280]">
+          <div className="pt-5 border-t border-[#ECEEF2] text-xs text-[#6B7280]">
             <span>© 2026 Dinas Pendidikan Kabupaten Nunukan, Kalimantan Utara</span>
-            <Link
-              href="/verifikasi"
-              className="inline-flex items-center gap-1.5 text-[#111315] hover:underline font-semibold"
-            >
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              Portal Cek Keaslian SK (Publik)
-            </Link>
           </div>
         </div>
 
@@ -204,15 +197,6 @@ export default function LoginPage() {
                   className="flex items-center justify-center gap-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#E8EAEF] text-[#111315] font-bold text-xs py-2.5 px-3 text-center transition"
                 >
                   Lacak Pengajuan
-                </Link>
-              </div>
-              <div className="text-center pt-1">
-                <Link
-                  href="/verifikasi"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#374151] hover:text-[#111315] hover:underline"
-                >
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                  Cek Keaslian QR SK Izin →
                 </Link>
               </div>
             </div>
