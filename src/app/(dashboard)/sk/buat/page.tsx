@@ -731,7 +731,7 @@ function SkBuilderContent() {
                 onClick={() => setStep(s.n as 1 | 2 | 3)}
                 className={`py-3 px-2 text-xs font-bold border-b-2 transition cursor-pointer ${
                   step === s.n
-                    ? "border-[#0F2C59] text-[#0F2C59] bg-white"
+                    ? "border-[#111315] text-[#111315] bg-white"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -758,7 +758,7 @@ function SkBuilderContent() {
                         }
                         className={`rounded-xl border p-3 text-left transition cursor-pointer ${
                           jenisSk === j
-                            ? "border-[#0F2C59] bg-blue-50/70 ring-1 ring-[#0F2C59]"
+                            ? "border-[#111315] bg-blue-50/70 ring-1 ring-[#111315]"
                             : "border-slate-200 hover:bg-slate-50"
                         }`}
                       >
@@ -806,7 +806,7 @@ function SkBuilderContent() {
                     <button
                       type="button"
                       onClick={() => setShowQuickSchool(!showQuickSchool)}
-                      className="text-xs font-bold text-[#0F2C59] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#111315] hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       {showQuickSchool ? "Tutup Form" : "Sekolah Baru"}
@@ -833,7 +833,7 @@ function SkBuilderContent() {
                       onSubmit={handleCreateQuickSchool}
                       className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 space-y-2.5"
                     >
-                      <div className="text-xs font-extrabold text-[#0F2C59] flex items-center gap-1.5">
+                      <div className="text-xs font-extrabold text-[#111315] flex items-center gap-1.5">
                         <Building2 className="h-4 w-4" />
                         Input Cepat Satuan Pendidikan Baru
                       </div>
@@ -990,7 +990,7 @@ function SkBuilderContent() {
                       )}
                       <button
                         type="submit"
-                        className="w-full rounded-lg bg-[#0F2C59] text-white text-xs font-bold py-2 cursor-pointer"
+                        className="w-full rounded-lg bg-[#111315] text-white text-xs font-bold py-2 cursor-pointer"
                       >
                         Simpan & Gunakan Sekolah Ini
                       </button>
@@ -1033,7 +1033,7 @@ function SkBuilderContent() {
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
+                    className="rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
                   >
                     Lanjut ke Nomor & Pejabat →
                   </button>
@@ -1058,7 +1058,7 @@ function SkBuilderContent() {
                             issuedDate
                           )
                         }
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F2C59] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#111315] hover:underline cursor-pointer"
                       >
                         <RefreshCw className="h-3 w-3" />
                         Generate Nomor Otomatis
@@ -1202,7 +1202,7 @@ function SkBuilderContent() {
                           updateDates: false,
                         })
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0F2C59] text-xs font-bold py-2 cursor-pointer transition"
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#111315] text-xs font-bold py-2 cursor-pointer transition"
                     >
                       <Wand2 className="h-3.5 w-3.5" />
                       Sinkronkan Nomor Permohonan & Masa Berlaku ke Redaksi SK
@@ -1221,7 +1221,7 @@ function SkBuilderContent() {
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
+                    className="rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
                   >
                     Lanjut ke Editor Redaksi →
                   </button>
@@ -1301,7 +1301,7 @@ function SkBuilderContent() {
                       onClick={() =>
                         setDiktum([...diktum, { label: "KELIMA", text: "" }])
                       }
-                      className="text-[11px] font-bold text-[#0F2C59] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#111315] hover:underline cursor-pointer"
                     >
                       + Tambah Diktum
                     </button>
@@ -1455,7 +1455,7 @@ function ListEditor({
         <button
           type="button"
           onClick={() => onChange([...items, ""])}
-          className="text-[11px] font-bold text-[#0F2C59] hover:underline cursor-pointer"
+          className="text-[11px] font-bold text-[#111315] hover:underline cursor-pointer"
         >
           + Tambah Butir
         </button>

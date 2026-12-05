@@ -150,7 +150,7 @@ export default function LacakPermohonanDetailPage({
           </p>
           <Link
             href="/permohonan/lacak"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F2C59] text-white text-xs font-bold px-5 py-2.5 mt-5"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#111315] text-white text-xs font-bold px-5 py-2.5 mt-5"
           >
             <ArrowLeft className="h-4 w-4" />
             Coba Kode Lainnya
@@ -176,14 +176,14 @@ export default function LacakPermohonanDetailPage({
         <div className="flex items-center justify-between">
           <Link
             href="/permohonan/lacak"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2C59] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111315] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Lacak Tiket Lainnya
           </Link>
           <Link
             href="/permohonan"
-            className="text-xs font-bold text-slate-600 hover:text-[#0F2C59]"
+            className="text-xs font-bold text-slate-600 hover:text-[#111315]"
           >
             + Ajukan Permohonan Baru
           </Link>
@@ -191,7 +191,7 @@ export default function LacakPermohonanDetailPage({
 
         {/* Status Header Card */}
         <div className="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
-          <div className="bg-[#0F2C59] text-white px-7 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#111315] text-white px-7 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
                 Kode Registrasi Permohonan
@@ -441,7 +441,7 @@ export default function LacakPermohonanDetailPage({
                       href={doc.fileUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl border border-slate-200 hover:border-[#0F2C59] bg-slate-50 hover:bg-blue-50/40 p-3 flex items-center justify-between gap-2 transition"
+                      className="rounded-xl border border-slate-200 hover:border-[#111315] bg-slate-50 hover:bg-blue-50/40 p-3 flex items-center justify-between gap-2 transition"
                     >
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-800 truncate">

@@ -71,7 +71,7 @@ export function AutoRefreshUpdater() {
   if (!updateAvailable) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-xl border border-amber-300 bg-[#0F2C59] px-4 py-3 text-sm text-white shadow-xl">
+    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-xl border border-amber-300 bg-[#111315] px-4 py-3 text-sm text-white shadow-xl">
       <span>Pembaruan versi terbaru aplikasi tersedia.</span>
       <button
         type="button"

@@ -227,7 +227,7 @@ export default function PengaturanPage() {
               onClick={() => setTab(t.key as "kop" | "pejabat" | "template")}
               className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition cursor-pointer ${
                 tab === t.key
-                  ? "border-[#0F2C59] text-[#0F2C59]"
+                  ? "border-[#111315] text-[#111315]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -334,7 +334,7 @@ export default function PengaturanPage() {
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
             >
               <Save className="h-4 w-4 text-amber-400" />
               Simpan Pengaturan Kop
@@ -475,7 +475,7 @@ export default function PengaturanPage() {
             </label>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold py-2.5 cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold py-2.5 cursor-pointer"
             >
               <Plus className="h-4 w-4 text-amber-400" />
               Tambah Pejabat
@@ -501,7 +501,7 @@ export default function PengaturanPage() {
                   onClick={() => selectTemplate(t)}
                   className={`w-full text-left rounded-xl border p-3 transition cursor-pointer ${
                     active
-                      ? "border-[#0F2C59] bg-blue-50/70 ring-1 ring-[#0F2C59]"
+                      ? "border-[#111315] bg-blue-50/70 ring-1 ring-[#111315]"
                       : "border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -634,7 +634,7 @@ export default function PengaturanPage() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-5 py-2.5 cursor-pointer"
             >
               <Save className="h-4 w-4 text-amber-400" />
               Simpan Perubahan Template

@@ -172,7 +172,7 @@ export default function PermohonanMasukPage() {
           target="_blank"
           className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold px-4 py-2.5 shadow-xs transition"
         >
-          <ExternalLink className="h-3.5 w-3.5 text-[#0F2C59]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#111315]" />
           Buka Portal Pemohon Publik
         </Link>
       </div>
@@ -184,7 +184,7 @@ export default function PermohonanMasukPage() {
           onClick={() => setActiveTab("VERIFIKASI")}
           className={`rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
             activeTab === "VERIFIKASI"
-              ? "bg-[#0F2C59] text-white shadow-xs"
+              ? "bg-[#111315] text-white shadow-xs"
               : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -195,7 +195,7 @@ export default function PermohonanMasukPage() {
           onClick={() => setActiveTab("REKAP")}
           className={`rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
             activeTab === "REKAP"
-              ? "bg-[#0F2C59] text-white shadow-xs"
+              ? "bg-[#111315] text-white shadow-xs"
               : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -218,7 +218,7 @@ export default function PermohonanMasukPage() {
             onClick={() => setStatusFilter(pill.key)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer ${
               statusFilter === pill.key
-                ? "bg-[#0F2C59] text-white border-[#0F2C59]"
+                ? "bg-[#111315] text-white border-[#111315]"
                 : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
             }`}
           >
@@ -294,12 +294,12 @@ export default function PermohonanMasukPage() {
                   }}
                   className={`w-full text-left rounded-2xl border p-4 transition cursor-pointer ${
                     active
-                      ? "bg-blue-50/70 border-[#0F2C59] ring-1 ring-[#0F2C59]"
+                      ? "bg-blue-50/70 border-[#111315] ring-1 ring-[#111315]"
                       : "bg-white border-slate-200 hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-extrabold text-[#0F2C59]">
+                    <span className="font-mono text-xs font-extrabold text-[#111315]">
                       {app.trackingCode}
                     </span>
                     <span
@@ -335,7 +335,7 @@ export default function PermohonanMasukPage() {
               memprosesnya.
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-2xl border border-[#E8EAEF] shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
               <div className="p-6 border-b border-slate-100 flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -373,7 +373,7 @@ export default function PermohonanMasukPage() {
                     type="button"
                     disabled={busy}
                     onClick={convertToSk}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-4 py-2.5 shadow cursor-pointer transition disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-4 py-2.5 shadow cursor-pointer transition disabled:opacity-60"
                   >
                     <Sparkles className="h-4 w-4 text-amber-400" />
                     Konversi 1-Klik ke Draft SK →
@@ -489,7 +489,7 @@ export default function PermohonanMasukPage() {
                           href={doc.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="rounded-xl border border-slate-200 hover:border-[#0F2C59] bg-slate-50 hover:bg-blue-50/50 p-3 flex items-center justify-between gap-2 transition"
+                          className="rounded-xl border border-slate-200 hover:border-[#111315] bg-slate-50 hover:bg-blue-50/50 p-3 flex items-center justify-between gap-2 transition"
                         >
                           <div className="min-w-0">
                             <div className="font-bold text-slate-800 truncate">
@@ -499,7 +499,7 @@ export default function PermohonanMasukPage() {
                               {doc.fileName} ({Math.round(doc.fileSize / 1024)} KB)
                             </div>
                           </div>
-                          <ExternalLink className="h-3.5 w-3.5 text-[#0F2C59] shrink-0" />
+                          <ExternalLink className="h-3.5 w-3.5 text-[#111315] shrink-0" />
                         </a>
                       ))}
                     </div>

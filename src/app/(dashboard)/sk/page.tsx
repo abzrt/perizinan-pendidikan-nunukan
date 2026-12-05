@@ -96,7 +96,7 @@ export default function SkListPage() {
         </div>
         <Link
           href="/sk/buat"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white font-bold text-sm px-4 py-2.5 shadow transition"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white font-bold text-sm px-4 py-2.5 shadow transition"
         >
           <FilePlus2 className="h-4 w-4 text-amber-400" />
           Buat SK Baru
@@ -117,7 +117,7 @@ export default function SkListPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama sekolah, nomor SK, NPSN..."
-              className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/25 focus:border-[#0F2C59]"
+              className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#111315]/25 focus:border-[#111315]"
             />
           </div>
 
@@ -191,7 +191,7 @@ export default function SkListPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#E8EAEF] shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
         {loading ? (
           <div className="p-10 text-center text-sm text-slate-500">
             Memuat arsip SK...
@@ -262,7 +262,7 @@ export default function SkListPage() {
                         <Link
                           href={`/sk/${doc.id}`}
                           title="Pratinjau, Workflow & Cetak"
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-2.5 py-1.5 transition"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-2.5 py-1.5 transition"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Detail

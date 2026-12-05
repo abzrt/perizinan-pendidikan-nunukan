@@ -30,7 +30,7 @@ export default async function VerifikasiDetailPage({
         <div className="flex items-center justify-between mb-6">
           <Link
             href="/verifikasi"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2C59] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111315] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Cek Kode Lainnya
@@ -107,7 +107,7 @@ export default async function VerifikasiDetailPage({
                     <div className="text-[11px] font-semibold text-slate-500 uppercase">
                       Kode Verifikasi
                     </div>
-                    <div className="text-sm font-mono font-bold text-[#0F2C59] mt-0.5">
+                    <div className="text-sm font-mono font-bold text-[#111315] mt-0.5">
                       {doc.verificationCode}
                     </div>
                   </div>

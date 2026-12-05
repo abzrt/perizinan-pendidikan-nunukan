@@ -77,41 +77,41 @@ export default function LoginPemohonPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#091B38] via-[#0F2C59] to-[#163B73] flex flex-col justify-center items-center p-6">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col justify-center items-center p-4 sm:p-6">
+      <div className="w-full max-w-md space-y-5">
         {/* Header */}
-        <div className="flex flex-col items-center text-center text-white">
+        <div className="flex flex-col items-center text-center">
           <img
             src="/assets/logo-nunukan.png?v=2"
             alt="Lambang Kabupaten Nunukan"
-            className="h-16 w-auto object-contain drop-shadow-md mb-3"
+            className="h-14 w-auto object-contain mb-3"
           />
-          <div className="text-xs font-extrabold tracking-widest text-amber-300 uppercase">
-            Dinas Pendidikan Kabupaten Nunukan
-          </div>
-          <h1 className="text-xl font-extrabold mt-1">
+          <span className="inline-flex items-center rounded-full bg-[#C7F464] text-[#1A2E05] px-3 py-0.5 text-[11px] font-bold mb-1.5">
+            SI-PENDIK • Dinas Pendidikan
+          </span>
+          <h1 className="text-xl font-extrabold text-[#111315]">
             Portal Akun Pemohon SK Pendidikan
           </h1>
-          <p className="text-xs text-slate-300 mt-1">
-            Masuk atau daftar akun pemohon baru untuk mengajukan & melacak SK Izin
+          <p className="text-xs text-[#6B7280] mt-1">
+            Masuk atau daftar akun pemohon baru untuk mengajukan &amp; melacak SK Izin
             Pendirian / Operasional.
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div className="sentinel-card overflow-hidden">
           {/* Tabs */}
-          <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+          <div className="grid grid-cols-2 gap-1.5 p-2.5 border-b border-[#ECEEF2] bg-[#F8F9FB]">
             <button
               type="button"
               onClick={() => {
                 setMode("login");
                 setError("");
               }}
-              className={`py-3.5 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 border-b-2 transition cursor-pointer ${
+              className={`py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mode === "login"
-                  ? "border-[#0F2C59] text-[#0F2C59] bg-white"
-                  : "border-transparent text-slate-500 hover:text-slate-800"
+                  ? "bg-[#111315] text-white shadow-xs"
+                  : "text-[#6B7280] hover:text-[#111315] hover:bg-white"
               }`}
             >
               <LogIn className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ export default function LoginPemohonPage() {
               }}
               className={`py-3.5 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 border-b-2 transition cursor-pointer ${
                 mode === "register"
-                  ? "border-[#0F2C59] text-[#0F2C59] bg-white"
+                  ? "border-[#111315] text-[#111315] bg-white"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -171,7 +171,7 @@ export default function LoginPemohonPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Contoh: Siti Aminah, S.Pd."
-                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
                     />
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export default function LoginPemohonPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="0812xxxxxxxx"
-                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+                      className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
                     />
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function LoginPemohonPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="pemohon@sekolah.sch.id"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
                 />
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function LoginPemohonPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimal 6 karakter"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59]"
+                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#111315]/30 focus:border-[#111315]"
                 />
               </div>
             </div>
@@ -243,7 +243,7 @@ export default function LoginPemohonPage() {
           </form>
 
           <div className="px-6 pb-5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-            <Link href="/login" className="font-bold text-[#0F2C59] hover:underline">
+            <Link href="/login" className="font-bold text-[#111315] hover:underline">
               ← Login Pegawai Dinas
             </Link>
             <Link

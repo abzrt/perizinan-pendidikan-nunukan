@@ -284,7 +284,7 @@ export default function SekolahPage() {
           </button>
           <button
             onClick={openNewSchool}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white text-xs font-bold px-4 py-2.5 shadow cursor-pointer transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#111315] hover:bg-[#272A30] text-white text-xs font-bold px-4 py-2.5 shadow cursor-pointer transition"
           >
             <Plus className="h-4 w-4 text-amber-400" />
             Tambah Sekolah
@@ -298,7 +298,7 @@ export default function SekolahPage() {
           onClick={() => setTab("schools")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition cursor-pointer ${
             tab === "schools"
-              ? "border-[#0F2C59] text-[#0F2C59]"
+              ? "border-[#111315] text-[#111315]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -309,7 +309,7 @@ export default function SekolahPage() {
           onClick={() => setTab("foundations")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition cursor-pointer ${
             tab === "foundations"
-              ? "border-[#0F2C59] text-[#0F2C59]"
+              ? "border-[#111315] text-[#111315]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -355,7 +355,7 @@ export default function SekolahPage() {
           </div>
 
           {/* Table */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-2xl border border-[#E8EAEF] shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
             {loading ? (
               <div className="p-10 text-center text-sm text-slate-500">Memuat data...</div>
             ) : (
@@ -411,7 +411,7 @@ export default function SekolahPage() {
                                 <Link
                                   key={d.id}
                                   href={`/sk/${d.id}`}
-                                  className="block text-[11px] font-semibold text-[#0F2C59] hover:underline"
+                                  className="block text-[11px] font-semibold text-[#111315] hover:underline"
                                 >
                                   {d.jenisSk === "PENDIRIAN" ? "Pendirian" : "Operasional"} (
                                   {d.workflowStatus})
@@ -692,7 +692,7 @@ export default function SekolahPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white px-5 py-2 text-xs font-bold cursor-pointer disabled:opacity-60"
+                  className="rounded-xl bg-[#111315] hover:bg-[#272A30] text-white px-5 py-2 text-xs font-bold cursor-pointer disabled:opacity-60"
                 >
                   {saving ? "Menyimpan..." : "Simpan Satuan Pendidikan"}
                 </button>
@@ -837,7 +837,7 @@ export default function SekolahPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#0F2C59] hover:bg-[#163B73] text-white px-5 py-2 text-xs font-bold cursor-pointer"
+                  className="rounded-xl bg-[#111315] hover:bg-[#272A30] text-white px-5 py-2 text-xs font-bold cursor-pointer"
                 >
                   Simpan Yayasan
                 </button>

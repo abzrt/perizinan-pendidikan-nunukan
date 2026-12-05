@@ -141,7 +141,7 @@ export function RekapPendaftarPanel({
       {/* Summary Cards + Export */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <FileSpreadsheet className="h-4 w-4 text-[#0F2C59]" />
+          <FileSpreadsheet className="h-4 w-4 text-[#111315]" />
           <h2 className="text-sm font-extrabold text-slate-900">
             Ringkasan Rekapan Pendaftar
           </h2>
@@ -160,7 +160,7 @@ export function RekapPendaftarPanel({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
           <div className="text-[11px] font-bold text-slate-500 uppercase">Total Permohonan</div>
-          <div className="text-2xl font-extrabold text-[#0F2C59] mt-1">{total}</div>
+          <div className="text-2xl font-extrabold text-[#111315] mt-1">{total}</div>
           <div className="text-[11px] text-slate-500 mt-1">
             Pendirian: <strong>{pendirian}</strong> • Operasional: <strong>{operasional}</strong>
           </div>
@@ -206,10 +206,10 @@ export function RekapPendaftarPanel({
             {byDistrict.map(([name, count]) => (
               <span
                 key={name}
-                className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#0F2C59]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#111315]"
               >
                 {name}
-                <span className="rounded-full bg-[#0F2C59] text-white text-[10px] px-1.5 py-0.5">
+                <span className="rounded-full bg-[#111315] text-white text-[10px] px-1.5 py-0.5">
                   {count}
                 </span>
               </span>
@@ -219,9 +219,9 @@ export function RekapPendaftarPanel({
       )}
 
       {/* Tabel Rekapan Permohonan Sekolah / Yayasan */}
-      <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[#E8EAEF] shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-2 bg-slate-50/70">
-          <Building2 className="h-4 w-4 text-[#0F2C59]" />
+          <Building2 className="h-4 w-4 text-[#111315]" />
           <h3 className="text-xs font-extrabold text-slate-800 uppercase">
             Rekapan Pengajuan Sekolah / Yayasan ({applications.length})
           </h3>
@@ -257,7 +257,7 @@ export function RekapPendaftarPanel({
                       <td className="px-3 py-2.5 whitespace-nowrap text-slate-600">
                         {formatTanggalID(a.createdAt)}
                       </td>
-                      <td className="px-3 py-2.5 font-mono font-bold text-[#0F2C59] whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono font-bold text-[#111315] whitespace-nowrap">
                         {a.trackingCode}
                       </td>
                       <td className="px-3 py-2.5">
@@ -303,9 +303,9 @@ export function RekapPendaftarPanel({
       </div>
 
       {/* Tabel Akun Pemohon Terdaftar */}
-      <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[#E8EAEF] shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-2 bg-slate-50/70">
-          <Users className="h-4 w-4 text-[#0F2C59]" />
+          <Users className="h-4 w-4 text-[#111315]" />
           <h3 className="text-xs font-extrabold text-slate-800 uppercase">
             Daftar Akun Pemohon Terdaftar ({accounts.length})
           </h3>
