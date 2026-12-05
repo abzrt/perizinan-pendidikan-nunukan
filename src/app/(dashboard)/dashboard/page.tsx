@@ -4,12 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   FileText,
-  School,
-  ArrowRight,
   MapPin,
   RefreshCw,
   Search,
-  Inbox,
   CheckCircle2,
   Clock,
   AlertTriangle,
