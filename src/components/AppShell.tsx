@@ -63,13 +63,13 @@ export function AppShell({
       {/* Top White Floating Header Bar (Sentinel Style) */}
       <header className="no-print fixed top-0 inset-x-0 h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] flex items-center justify-between px-4 sm:px-6 z-40">
         <div className="flex items-center gap-5 min-w-0">
-          <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
+          <Link href="/dashboard" className="flex items-center gap-0.5 shrink-0">
             <img
               src="/assets/logo-sipendik-icon.png?v=3"
               alt="Logo SI-PENDIK"
-              className="h-10 w-auto object-contain"
+              className="h-13 w-auto object-contain"
             />
-            <span className="font-extrabold text-sm tracking-tight text-[#111315]">
+            <span className="-ml-1 font-extrabold text-sm tracking-tight text-[#111315]">
               SI-PENDIK
             </span>
           </Link>
@@ -149,9 +149,9 @@ export function AppShell({
           />
           <div className="relative w-72 max-w-[82vw] bg-white text-[#111315] flex flex-col p-4 z-10 shadow-2xl border-r border-[#E8EAEF]">
             <div className="flex items-center justify-between pb-4 border-b border-[#E8EAEF]">
-              <div className="flex items-center gap-2">
-                <img src="/assets/logo-sipendik-icon.png" alt="Logo" className="h-7 w-auto" />
-                <span className="font-extrabold text-sm">SI-PENDIK</span>
+              <div className="flex items-center gap-0.5">
+                <img src="/assets/logo-sipendik-icon.png?v=3" alt="Logo SI-PENDIK" className="h-11 w-auto object-contain" />
+                <span className="-ml-1 font-extrabold text-sm">SI-PENDIK</span>
               </div>
               <button
                 onClick={() => setMobileOpen(false)}

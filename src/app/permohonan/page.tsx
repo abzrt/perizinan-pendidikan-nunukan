@@ -213,13 +213,13 @@ export default function PortalPermohonanPage() {
       {/* Top White Floating Header Bar (Sentinel Style) */}
       <header className="bg-white/95 backdrop-blur border-b border-[#E8EAEF] sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <Link href="/permohonan" className="flex items-center gap-2.5 min-w-0">
+          <Link href="/permohonan" className="flex items-center gap-0.5 min-w-0">
             <img
               src="/assets/logo-sipendik-icon.png?v=3"
               alt="Logo SI-PENDIK"
-              className="h-10 w-auto object-contain shrink-0"
+              className="h-13 w-auto object-contain shrink-0"
             />
-            <span className="text-sm font-extrabold tracking-tight text-[#111315] truncate">
+            <span className="-ml-1 text-sm font-extrabold tracking-tight text-[#111315] truncate">
               SI-PENDIK
             </span>
           </Link>

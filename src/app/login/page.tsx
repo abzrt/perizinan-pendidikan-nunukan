@@ -44,13 +44,13 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
       {/* Top White Floating Header Bar */}
       <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-0.5">
           <img
             src="/assets/logo-sipendik-icon.png?v=3"
             alt="Logo SI-PENDIK"
-            className="h-10 w-auto object-contain"
+            className="h-13 w-auto object-contain"
           />
-          <span className="text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
+          <span className="-ml-1 text-sm font-extrabold tracking-tight text-[#111315]">SI-PENDIK</span>
         </div>
         <Link
           href="/verifikasi"
