@@ -82,9 +82,9 @@ export default function LoginPemohonPage() {
         {/* Header */}
         <div className="flex flex-col items-center text-center">
           <img
-            src="/assets/logo-sipendik-icon.png"
-            alt="Lambang Kabupaten Nunukan"
-            className="h-14 w-auto object-contain mb-3"
+            src="/assets/logo-sipendik-icon.png?v=3"
+            alt="Logo SI-PENDIK"
+            className="h-24 w-auto object-contain mb-2"
           />
           <span className="inline-flex items-center rounded-full bg-[#C7F464] text-[#1A2E05] px-3 py-0.5 text-[11px] font-bold mb-1.5">
             SI-PENDIK • Dinas Pendidikan

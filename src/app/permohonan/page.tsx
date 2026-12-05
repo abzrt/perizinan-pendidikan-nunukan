@@ -215,9 +215,9 @@ export default function PortalPermohonanPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <Link href="/permohonan" className="flex items-center gap-2.5 min-w-0">
             <img
-              src="/assets/logo-sipendik-icon.png"
-              alt="Logo Kab. Nunukan"
-              className="h-8 w-auto shrink-0"
+              src="/assets/logo-sipendik-icon.png?v=3"
+              alt="Logo SI-PENDIK"
+              className="h-10 w-auto object-contain shrink-0"
             />
             <div className="min-w-0 leading-tight">
               <div className="text-xs font-extrabold tracking-tight text-[#111315] truncate">

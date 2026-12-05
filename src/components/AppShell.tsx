@@ -65,9 +65,9 @@ export function AppShell({
         <div className="flex items-center gap-5 min-w-0">
           <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
             <img
-              src="/assets/logo-sipendik-icon.png"
-              alt="Logo Kab. Nunukan"
-              className="h-8 w-auto object-contain"
+              src="/assets/logo-sipendik-icon.png?v=3"
+              alt="Logo SI-PENDIK"
+              className="h-10 w-auto object-contain"
             />
             <span className="font-extrabold text-sm tracking-tight text-[#111315]">
               SI-PENDIK

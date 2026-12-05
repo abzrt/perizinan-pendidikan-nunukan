@@ -20,7 +20,7 @@ export default function LacakPermohonanIndexPage() {
       <header className="h-14 bg-white/95 backdrop-blur border-b border-[#E8EAEF] px-4 sm:px-6 flex items-center justify-between">
         <div className="max-w-6xl w-full mx-auto flex items-center justify-between">
           <Link href="/permohonan" className="flex items-center gap-2.5">
-            <img src="/assets/logo-sipendik-icon.png" alt="Logo" className="h-8 w-auto" />
+            <img src="/assets/logo-sipendik-icon.png?v=3" alt="Logo SI-PENDIK" className="h-10 w-auto object-contain" />
             <div className="leading-tight">
               <div className="text-xs font-extrabold text-[#111315]">SI-PENDIK</div>
               <div className="text-[10px] font-medium text-[#6B7280]">Pelacakan Permohonan SK</div>
