@@ -66,8 +66,12 @@ export async function POST(req: Request) {
       });
     }
 
-    const origin =
-      process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin;
+    const reqHost =
+      req.headers.get("x-forwarded-host") || req.headers.get("host");
+    const reqProto = req.headers.get("x-forwarded-proto") || "https";
+    const origin = reqHost
+      ? `${reqProto}://${reqHost}`
+      : (process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin).trim().replace(/^"|"$/g, "");
     const verifyUrl = `${origin.replace(/\/$/, "")}/verifikasi-email/${verificationToken}`;
 
     const mailRes = await sendVerificationEmail({
