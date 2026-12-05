@@ -209,45 +209,45 @@ export default function PortalPermohonanPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Public Gov Header */}
-      <header className="bg-[#0F2C59] text-white sticky top-0 z-30 shadow-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/permohonan" className="flex items-center gap-3 min-w-0">
+    <div className="min-h-screen bg-[#F4F5F7] text-[#111315] flex flex-col">
+      {/* Top White Floating Header Bar (Sentinel Style) */}
+      <header className="bg-white/95 backdrop-blur border-b border-[#E8EAEF] sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <Link href="/permohonan" className="flex items-center gap-2.5 min-w-0">
             <img
-              src="/assets/logo-nunukan.png"
+              src="/assets/logo-nunukan.png?v=2"
               alt="Logo Kab. Nunukan"
-              className="h-9 w-9 shrink-0"
+              className="h-8 w-auto shrink-0"
             />
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold text-amber-300 tracking-wider uppercase truncate">
-                Dinas Pendidikan Kabupaten Nunukan
+            <div className="min-w-0 leading-tight">
+              <div className="text-xs font-extrabold tracking-tight text-[#111315] truncate">
+                SI-PENDIK
               </div>
-              <div className="text-sm font-extrabold truncate">
-                Portal Permohonan Izin Pendidikan
+              <div className="text-[10px] font-medium text-[#6B7280] truncate">
+                Dinas Pendidikan • Kabupaten Nunukan
               </div>
             </div>
           </Link>
 
-          <nav className="flex items-center gap-2 text-xs font-bold">
+          <nav className="flex items-center gap-2 text-xs font-semibold">
             <Link
               href="/permohonan/lacak"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-2 transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] text-[#374151] px-3.5 py-1.5 transition"
             >
-              <Search className="h-3.5 w-3.5 text-amber-300" />
+              <Search className="h-3.5 w-3.5 text-[#6B7280]" />
               <span className="hidden sm:inline">Lacak Permohonan</span>
               <span className="sm:hidden">Lacak</span>
             </Link>
             <Link
               href="/verifikasi"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-2 transition"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] text-[#374151] px-3.5 py-1.5 transition"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               Cek QR SK
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] hover:bg-[#272A30] text-white px-3.5 py-1.5 transition"
             >
               <LogIn className="h-3.5 w-3.5" />
               Portal Pegawai
@@ -256,36 +256,49 @@ export default function PortalPermohonanPage() {
         </div>
       </header>
 
-      {/* Hero Strip */}
-      <section className="bg-gradient-to-br from-[#0F2C59] via-[#133970] to-[#1A4B8F] text-white py-6 sm:py-10 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 mb-3">
-            Layanan Perizinan Online • PAUD • TK • SD • SMP (Negeri & Swasta)
+      {/* Clean Light Hero Strip */}
+      <section className="pt-6 sm:pt-8 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto sentinel-card p-5 sm:p-7">
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="inline-flex items-center rounded-full bg-[#C7F464] text-[#1A2E05] px-3 py-1 text-[11px] font-bold">
+              Layanan Perizinan Online
+            </span>
+            <span className="inline-flex items-center rounded-full bg-[#FEF08A] text-[#422006] px-2.5 py-1 text-[11px] font-bold font-mono">
+              PAUD • TK • SD • SMP
+            </span>
+            <span className="inline-flex items-center rounded-full bg-[#818CF8] text-white px-2.5 py-1 text-[11px] font-bold">
+              Negeri &amp; Swasta
+            </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Pengajuan SK Izin Pendirian & SK Izin Operasional Satuan Pendidikan
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111315]">
+            Pengajuan SK Izin Pendirian &amp; SK Izin Operasional Satuan Pendidikan
           </h1>
-          <p className="text-sm text-slate-200 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#6B7280] mt-2 max-w-3xl leading-relaxed">
             Ajukan permohonan baru, perpanjangan, atau perubahan izin satuan pendidikan
             se-Kabupaten Nunukan secara daring. Pantau status verifikasi hingga SK resmi
             diterbitkan menggunakan kode registrasi Anda.
           </p>
 
-          {/* 4-Step Flow Indicator */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+          {/* 4-Step Flow Indicator (Sentinel Pill Nodes) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
             {[
-              { n: "01", t: "Isi Formulir", d: "Data sekolah & penyelenggara" },
-              { n: "02", t: "Unggah Berkas", d: "Proposal, Akta, & Sarpras" },
-              { n: "03", t: "Verifikasi & Visitasi", d: "Pemeriksaan Tim Teknis Dinas" },
-              { n: "04", t: "SK Resmi Terbit", d: "Tersedia QR Verifikasi Asli" },
+              { n: "01", t: "Isi Formulir", d: "Data sekolah & penyelenggara", dot: "bg-[#BAE6FD]" },
+              { n: "02", t: "Unggah Berkas", d: "Proposal, Akta, & Sarpras", dot: "bg-[#FEF08A]" },
+              { n: "03", t: "Verifikasi & Visitasi", d: "Pemeriksaan Tim Teknis Dinas", dot: "bg-[#818CF8]" },
+              { n: "04", t: "SK Resmi Terbit", d: "Tersedia QR Verifikasi Asli", dot: "bg-[#C7F464]" },
             ].map((item) => (
               <div
                 key={item.n}
-                className="rounded-xl bg-white/10 border border-white/15 p-3 backdrop-blur-xs"
+                className="rounded-2xl bg-[#F8F9FB] border border-[#ECEEF2] p-3.5"
               >
-                <div className="text-xs font-extrabold text-amber-300">{item.n}</div>
-                <div className="text-xs font-bold text-white mt-0.5">{item.t}</div>
-                <div className="text-[11px] text-slate-300 mt-0.5">{item.d}</div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center rounded-md bg-[#111315] text-white text-[10px] font-bold font-mono px-2 py-0.5">
+                    {item.n}
+                  </span>
+                  <span className={`h-2.5 w-2.5 rounded-full ${item.dot}`} />
+                </div>
+                <div className="text-xs font-bold text-[#111315] mt-2">{item.t}</div>
+                <div className="text-[11px] text-[#6B7280] mt-0.5">{item.d}</div>
               </div>
             ))}
           </div>
@@ -376,9 +389,9 @@ export default function PortalPermohonanPage() {
           </div>
         ) : (
           /* 4-STEP APPLICATION FORM */
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-            {/* Step Progress Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50">
+          <div className="sentinel-card overflow-hidden">
+            {/* Step Progress Bar (Sentinel Pill Tabs) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 border-b border-[#ECEEF2] bg-[#F8F9FB]">
               {[
                 { n: 1, label: "1. Jenis Layanan" },
                 { n: 2, label: "2. Sekolah & Pemohon" },
@@ -391,12 +404,12 @@ export default function PortalPermohonanPage() {
                   onClick={() => {
                     if (s.n < step) setStep(s.n as 1 | 2 | 3 | 4);
                   }}
-                  className={`py-3.5 px-2 text-xs font-bold border-b-2 transition ${
+                  className={`py-2.5 px-3 rounded-full text-xs font-bold transition ${
                     step === s.n
-                      ? "border-[#0F2C59] text-[#0F2C59] bg-white"
+                      ? "bg-[#111315] text-white shadow-xs"
                       : step > s.n
-                      ? "border-emerald-500 text-emerald-700 bg-emerald-50/40 cursor-pointer"
-                      : "border-transparent text-slate-400"
+                      ? "bg-[#C7F464] text-[#1A2E05] cursor-pointer hover:opacity-90"
+                      : "bg-white text-[#8A909E] border border-[#E8EAEF]"
                   }`}
                 >
                   {s.label}

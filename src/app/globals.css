@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #091b38;
-  --navy-900: #0f2c59;
-  --navy-800: #163b73;
-  --gold-500: #d97706;
-  --surface: #f8fafc;
+  --navy-950: #111315;
+  --navy-900: #111315;
+  --navy-800: #22252a;
+  --gold-500: #a3e635;
+  --surface: #f4f5f7;
+  --card-bg: #ffffff;
+  --card-border: #e8eaef;
 }
 
 html {
@@ -23,8 +25,15 @@ html {
 body {
   overflow-x: hidden;
   background-color: var(--surface);
-  color: #0f172a;
+  color: #111315;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.sentinel-card {
+  background-color: #ffffff;
+  border: 1px solid #e8eaef;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.035);
 }
 
 /* Official Tata Naskah Dinas Paper Styling */
